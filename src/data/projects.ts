@@ -11,6 +11,38 @@ export const projects: Project[] = [
     featured: false,
     liveUrl: "https://ag-accounting.r279.workers.dev/",
     status: "Live",
+    thumbnail: {
+      src: "/images/projects/ag-accounting/homepage.png",
+      alt: "AG Accounting homepage with the headline “Taxes done right, by someone you can call.”",
+      caption: "AG Accounting homepage with a direct introduction and clear next steps.",
+    },
+    gallery: [
+      {
+        src: "/images/projects/ag-accounting/services.png",
+        alt: "AG Accounting services page detailing individual tax returns, business tax returns, and bookkeeping.",
+        caption: "Tax preparation and bookkeeping services for individuals and small businesses.",
+      },
+      {
+        src: "/images/projects/ag-accounting/tax-center.png",
+        alt: "AG Accounting Tax Center with links to tax rates, deadlines, IRS forms, refunds, and taxpayer resources.",
+        caption: "A Tax Center organizes tax references and links to official resources.",
+      },
+      {
+        src: "/images/projects/ag-accounting/calculators.png",
+        alt: "AG Accounting tax and financial calculators page with a searchable collection of estimation tools.",
+        caption: "Searchable tax and financial calculators for common estimates.",
+      },
+      {
+        src: "/images/projects/ag-accounting/tax-videos.png",
+        alt: "AG Accounting tax videos page with categorized educational videos.",
+        caption: "Tax education videos organized by topic.",
+      },
+      {
+        src: "/images/projects/ag-accounting/articles.png",
+        alt: "AG Accounting articles and tax tips page with topic filters and recent articles.",
+        caption: "Plain-language tax articles and tips, organized by topic.",
+      },
+    ],
     overview:
       "AG Accounting provides a clear, accessible web presence for tax and accounting services for individuals and small businesses.",
   },
@@ -24,6 +56,11 @@ export const projects: Project[] = [
     liveUrl: "https://midway-tire-auto-center.r279.workers.dev/",
     status: "Live",
     role: "First paid website rework",
+    thumbnail: {
+      src: "/images/projects/midway-tire-auto/redesign.png",
+      alt: "Before-and-after comparison showing the Midway Tire & Auto Center website redesign.",
+      caption: "The redesign improves the site’s visual clarity, mobile experience, and appointment flow.",
+    },
     overview:
       "This paid website rework gives Midway Tire & Auto Center a refreshed online presence for local tire service and auto repair customers.",
   },
