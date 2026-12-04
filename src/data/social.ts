@@ -15,4 +15,5 @@ export const socialLinks: { label: string; url: string; icon: LucideIcon }[] = [
   { label: "Twitter", url: "https://x.com/prizmstudio2026", icon: Twitter },
   { label: "GitHub", url: "https://github.com/crazyhorse2017", icon: Github },
   { label: "Reddit", url: "https://www.reddit.com/user/PrizmStudios2026/", icon: MessageCircle },
+  { label: "WhatsApp", url: "https://wa.link/2oqoem", icon: MessageCircle },
 ];
