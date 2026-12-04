@@ -627,7 +627,7 @@ button { cursor: pointer; }
 .contact-form { display: grid; gap: 22px; }
 .field label { display: block; font: 11px var(--app-font-mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 9px; }
 .field input, .field textarea { display: block; width: 100%; border: 0; border-bottom: 1px solid #bdb3a6; background: transparent; padding: 12px 0; outline: none; color: #1e1b18; resize: vertical; }
-.contact-form .field .portfolio-control { border: 0 !important; border-bottom: 1px solid #bdb3a6 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; padding: 12px 0 !important; }
+.contact-form .field .portfolio-control { border: 0 !important; border-bottom: 1px solid #bdb3a6 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; padding: 12px 8px !important; }
 .contact-form .field .portfolio-control:focus-visible { outline: 2px solid #c85a32; outline-offset: 3px; }
 .field input:focus, .field textarea:focus { border-color: #c85a32; }
 .field-error { color: #a4392a; font-size: 12px; margin: 7px 0 0; }
