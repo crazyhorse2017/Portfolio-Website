@@ -11,9 +11,9 @@ export const projects: Project[] = [
     featured: true,
     liveUrl: "https://prizmstudios.app/",
     thumbnail: {
-      src: "/images/projects/prizm-studios/contrast-passing.png",
-      alt: "Contrast checker with text color #F6F5F1 on background #2B3A8F, showing a 9.15 to 1 contrast ratio and an AAA pass.",
-      caption: "The contrast checker reports a 9.15:1 ratio and an AAA pass for this color pair.",
+      src: "/images/projects/prizm-studios/homepage.png",
+      alt: "Prizm Studios homepage with the headline “Every color, fully unfolded” and Myrtle Green featured as the color of the day.",
+      caption: "Prizm Studios homepage, featuring Myrtle Green as the color of the day.",
     },
     gallery: [
       {
