@@ -19,7 +19,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} {site.name}</span>
         <div className="footer-links">
           {socialLinks.map((item) => (
-            <a key={item.label} href={item.url} target="_blank" rel="noreferrer">{item.label} <ArrowUpRight size={12} /></a>
+            <a key={item.label} href={item.url} target="_blank" rel="noreferrer">{item.label}</a>
           ))}
           <span>{site.title} · {site.location}</span>
         </div>

@@ -14,5 +14,6 @@ export const site = {
     { label: "Design", to: "/design" },
     { label: "Services", to: "/services" },
     { label: "About", to: "/about" },
+    { label: "Socials", to: "/socials" },
   ],
 } as const;
