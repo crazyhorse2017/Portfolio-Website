@@ -3,6 +3,31 @@ import type { Project } from "../types/content";
 // Add projects here. Keep images in public/images/projects and provide useful alt text.
 export const projects: Project[] = [
   {
+    slug: "ag-accounting",
+    title: "AG Accounting",
+    description:
+      "A professional website for tax and accounting services supporting individuals and small businesses.",
+    category: ["Web Design", "Web Development", "Small Business"],
+    featured: false,
+    liveUrl: "https://ag-accounting.r279.workers.dev/",
+    status: "Live",
+    overview:
+      "AG Accounting provides a clear, accessible web presence for tax and accounting services for individuals and small businesses.",
+  },
+  {
+    slug: "midway-tire-auto-center",
+    title: "Midway Tire & Auto Center",
+    description:
+      "A reworked website for a Rockville, Maryland tire and auto repair center.",
+    category: ["Web Rework", "Web Development", "Small Business"],
+    featured: false,
+    liveUrl: "https://midway-tire-auto-center.r279.workers.dev/",
+    status: "Live",
+    role: "First paid website rework",
+    overview:
+      "This paid website rework gives Midway Tire & Auto Center a refreshed online presence for local tire service and auto repair customers.",
+  },
+  {
     slug: "prizm-studios",
     title: "Prizm Studios",
     description:
