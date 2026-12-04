@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Alex Rann Portfolio"
+description = "A personal portfolio template for Alex Rann, Web Developer and UI/UX Designer, with editable project, development, design, services, about, and contact pages."
+version = "1.0.0"
+id = "artifacts/alex-rann-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20661
+
+[services.development]
+run = "pnpm --filter @workspace/alex-rann-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/alex-rann-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/alex-rann-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20661"
+BASE_PATH = "/"
