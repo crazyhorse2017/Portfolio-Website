@@ -46,6 +46,13 @@ export default function ProjectDetail() {
             {project.liveUrl && <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <ArrowUpRight size={15} /></a>}
             {project.repositoryUrl && <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={15} /></a>}
           </div>
+          {project.badges?.length ? (
+            <div className="detail-badges" aria-label="Project awards">
+              {project.badges.map((badge) => (
+                <img key={badge.src} src={badge.src} alt={badge.alt} />
+              ))}
+            </div>
+          ) : null}
         </header>
 
         {thumbnail ? (

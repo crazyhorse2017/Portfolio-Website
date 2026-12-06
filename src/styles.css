@@ -185,6 +185,8 @@ img { display: block; max-width: 100%; }
 .detail-facts > div { min-width: 100px; }
 .detail-facts p { margin: 5px 0 0; font-size: 11px; }
 .detail-facts .button { margin-left: auto; }
+.detail-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.detail-badges img { width: 380px; max-width: 100%; height: auto; }
 .detail-image { margin: 0; }
 .detail-image-trigger, .detail-gallery-trigger { display: block; width: 100%; padding: 0; overflow: hidden; border: 0; background: transparent; cursor: zoom-in; text-align: left; }
 .detail-image-trigger img, .detail-gallery-trigger img { transition: opacity .18s ease; }

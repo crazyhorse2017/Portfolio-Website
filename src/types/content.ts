@@ -9,6 +9,11 @@ export type ProjectSection = {
   body: string;
 };
 
+export type ProjectBadge = {
+  src: string;
+  alt: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -22,6 +27,7 @@ export type Project = {
   liveUrl?: string;
   repositoryUrl?: string;
   role?: string;
+  badges?: ProjectBadge[];
   overview?: string;
   content?: ProjectSection[];
 };

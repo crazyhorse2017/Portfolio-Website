@@ -72,6 +72,16 @@ export const projects: Project[] = [
     category: ["Web Application", "Developer Tools", "Design"],
     featured: true,
     liveUrl: "https://prizmstudios.app/",
+    badges: [
+      {
+        src: "/images/projects/prizm-studios/product-of-the-month.svg",
+        alt: "#1 Product of the Month on Launch Orbit, November 2026",
+      },
+      {
+        src: "/images/projects/prizm-studios/product-of-the-week.svg",
+        alt: "#1 Product of the Week on Launch Orbit, November 16 through 22, 2026",
+      },
+    ],
     thumbnail: {
       src: "/images/projects/prizm-studios/homepage.png",
       alt: "Prizm Studios homepage with the headline “Every color, fully unfolded” and Myrtle Green featured as the color of the day.",
