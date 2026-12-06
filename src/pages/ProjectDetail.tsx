@@ -49,7 +49,9 @@ export default function ProjectDetail() {
           {project.badges?.length ? (
             <div className="detail-badges" aria-label="Project awards">
               {project.badges.map((badge) => (
-                <img key={badge.src} src={badge.src} alt={badge.alt} />
+                <a key={badge.src} href="https://launchorbit.co/prizm-studios" target="_blank" rel="noreferrer" aria-label={`${badge.alt} — view on Launch Orbit`}>
+                  <img src={badge.src} alt={badge.alt} />
+                </a>
               ))}
             </div>
           ) : null}
