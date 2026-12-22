@@ -1,4 +1,6 @@
-# Alex Rann portfolio
+# Alex Rann — Portfolio
+
+Built with React, TypeScript, Vite, and MDX—configured for full content, page, section, and visual editing in **Pages CMS** (`.pages.yml`).
 
 ## Run locally
 
@@ -7,30 +9,24 @@ npm install
 npm run dev
 ```
 
-## Edit portfolio content
+## Edit everything in Pages CMS
 
-- `src/data/site.ts`: name, title, location, and navigation
-- `src/data/projects.ts`: project directory and project detail content
-- `src/data/development.ts`: development tools and technology groups
-- `src/data/design.ts`: areas of design work
-- `src/data/services.ts`: service list and optional descriptions
-- `src/data/about.ts`: optional personal details and portrait path
-- `src/data/contact.ts`: contact details and introduction
-- `src/data/social.ts`: public social profile links
+Every page, custom section, project, image, link, color, font, and glass/layout token lives in `content/**/*.mdx` and is mapped in `.pages.yml`:
 
-Put project imagery in `public/images/projects`. For each image, add its path, useful alt text, and optional caption to the project's `thumbnail` or `gallery` fields. Gallery images open in a full-screen preview with a close button and Escape-key support. The project detail page hides optional sections when their data is missing.
+- **Create new pages:** Add an entry under **Custom pages** (`content/custom-pages/*.mdx`). Toggle **Show automatically in top navigation** (`showInNav: true`) to add it straight to the navbar, or manage links manually in **Navigation**.
+- **Add & reorder sections on any page:** Every page (`Home`, `Web Dev`, `UX/UI`, `Photo Editing`, `Practice`, `Contact`, `Projects`, and `Custom pages`) includes a **Custom page sections** (`sections`) builder supporting 8 section types:
+  - `text-block` (heading, copy, alignment, buttons)
+  - `split-media` (copy + image on left or right)
+  - `feature-grid` (2 or 3 column glass cards with optional images & links)
+  - `image-gallery` (2 or 3 column lightbox gallery)
+  - `before-after` (interactive drag-handle comparison slider)
+  - `cta-banner` (glass call-to-action strip)
+  - `faq-list` (expandable Q&A accordion)
+  - `embed` (responsive iframe embed)
+- **Contact form switcher:** Switch `content/pages/contact.mdx` between `custom`, `tally-embed`, and `tally-link`, and manage all 8 official SVG platform icons (including `mailto:` email).
+- **Theme & Glass:** Edit accent colors, surfaces, Google Fonts, corner radius, and glass blur in `content/site/theme.mdx`.
 
-The contact form validates and lets visitors copy a message draft. It does not send email until a delivery method is configured; it tells visitors this directly rather than pretending a message was delivered.
-
-## Production SEO
-
-Set `VITE_SITE_URL` to the canonical production origin before building. The build then adds canonical URLs, an XML sitemap, and a sitemap reference in `robots.txt`. No production domain is assumed in the source.
-
-```sh
-VITE_SITE_URL=https://your-domain.example npm run build
-```
-
-## Check and build
+## Verify
 
 ```sh
 npm run typecheck

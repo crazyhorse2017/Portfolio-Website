@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { site } from "../data/site";
+import { settings, siteUrl } from "../content";
 
 type SEOProps = {
   title: string;
@@ -9,7 +9,13 @@ type SEOProps = {
   structuredData?: Record<string, unknown>;
 };
 
-export default function SEO({ title, description = site.description, path = "", image, structuredData }: SEOProps) {
+export default function SEO({
+  title,
+  description = settings.seoDescription,
+  path = "",
+  image = settings.ogImage,
+  structuredData,
+}: SEOProps) {
   useEffect(() => {
     document.title = title;
     setMeta("description", description);
@@ -19,13 +25,13 @@ export default function SEO({ title, description = site.description, path = "", 
     if (image) setMeta("og:image", image, "property");
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (site.url) {
+    if (siteUrl) {
       if (!canonical) {
         canonical = document.createElement("link");
         canonical.rel = "canonical";
         document.head.append(canonical);
       }
-      canonical.href = `${site.url}${path || window.location.pathname}`;
+      canonical.href = `${siteUrl}${path || window.location.pathname}`;
     } else {
       canonical?.remove();
     }

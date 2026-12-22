@@ -1,85 +1,166 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
-import ProjectCard from "../components/projects/ProjectCard";
-import { site } from "../data/site";
-import { projects } from "../data/projects";
-import { developmentGroups } from "../data/development";
-import { designAreas } from "../data/design";
+import SectionRenderer from "../components/SectionRenderer";
+import Hero from "../components/hero/Hero";
+import { HomeBody, homePage, theme } from "../content";
+import type { HomeDiscipline } from "../types/content";
+
+type SectionStage = "raw" | "editing" | "glazed";
 
 export default function Home() {
-  const featured = projects.filter((project) => project.featured);
-  const populatedDevelopment = developmentGroups.filter((group) => group.items.length > 0);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const timersRef = useRef<number[]>([]);
+
+  const [heroGlazed, setHeroGlazed] = useState(false);
+  const [stages, setStages] = useState<Record<string, SectionStage>>({});
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reduce = (theme.respectReducedMotion ?? true) && mq.matches;
+
+    if (reduce) {
+      document.documentElement.style.setProperty("--home-color-progress", "1");
+      document.documentElement.dataset.homeGlass = "ready";
+      setHeroGlazed(true);
+      const allGlazed: Record<string, SectionStage> = {};
+      for (const item of homePage.disciplines) allGlazed[item.id] = "glazed";
+      setStages(allGlazed);
+      return;
+    }
+
+    document.documentElement.style.setProperty("--home-color-progress", "0");
+    document.documentElement.dataset.homeGlass = "raw";
+
+    let rafId: number | null = null;
+    let heroTimer: number | null = null;
+    let heroTriggered = false;
+
+    const updateScroll = () => {
+      rafId = null;
+      const scrollY = window.scrollY;
+      const progress = Math.min(1, Math.max(0, scrollY / 460));
+      document.documentElement.style.setProperty("--home-color-progress", progress.toFixed(4));
+
+      if (progress >= 0.42 && !heroTriggered) {
+        heroTriggered = true;
+        heroTimer = window.setTimeout(() => {
+          document.documentElement.dataset.homeGlass = "ready";
+          setHeroGlazed(true);
+        }, 420);
+        timersRef.current.push(heroTimer);
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateScroll();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = (entry.target as HTMLElement).dataset.disciplineId;
+          if (!id) continue;
+
+          setStages((prev) => {
+            if (prev[id]) return prev;
+            const timerId = window.setTimeout(() => {
+              setStages((curr) => ({ ...curr, [id]: "glazed" }));
+            }, 640);
+            timersRef.current.push(timerId);
+            return { ...prev, [id]: "editing" };
+          });
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.24, rootMargin: "0px 0px -8% 0px" },
+    );
+
+    for (const item of homePage.disciplines) {
+      const el = sectionRefs.current[item.id];
+      if (el) observer.observe(el);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+      for (const id of timersRef.current) window.clearTimeout(id);
+      timersRef.current = [];
+      document.documentElement.style.removeProperty("--home-color-progress");
+      delete document.documentElement.dataset.homeGlass;
+    };
+  }, []);
 
   return (
-    <>
-      <SEO title={`${site.name} — ${site.title}`} path="/" />
-      <section className="home-hero page-shell">
-        <div className="hero-copy">
-          <div className="eyebrow with-rule">Portfolio · Bethesda, Maryland</div>
-          <h1>Alex<br /><em>Rann</em></h1>
-          <p className="hero-intro">{site.title}. My work spans web development, UI/UX design, software projects, developer tools, and digital experiences.</p>
-        </div>
-        <div className="hero-side">
-          <div className="orbit-art" aria-hidden="true">
-            <div className="orbit-line orbit-line-one" />
-            <div className="orbit-line orbit-line-two" />
-            <div className="orbit-core"><span /></div>
-            <i className="orbit-dot orbit-dot-one" />
-            <i className="orbit-dot orbit-dot-two" />
-            <i className="orbit-square" />
-          </div>
-          <div className="hero-location"><b>Development + design</b><span>{site.location}</span></div>
-        </div>
-        <a className="scroll-cue" href="#selected-work"><span>Scroll to explore</span><ArrowDown size={15} /></a>
-      </section>
+    <div ref={pageRef} className="home-scroll-stage">
+      <SEO title={homePage.seoTitle} description={homePage.seoDescription} path="/" />
+      <Hero glazed={heroGlazed} />
 
-      <section className="section-block section-work page-shell" id="selected-work">
-        <div className="section-heading">
-          <div><span className="eyebrow">Selected work · 01</span><h2>Projects</h2></div>
-          <Link className="text-link" to="/projects">All projects <ArrowUpRight size={15} /></Link>
-        </div>
-        {featured.length > 0 && <div className="project-grid">{featured.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div>}
-      </section>
+      <div id="disciplines" className="home-disciplines shell">
+        {homePage.disciplines.map((item: HomeDiscipline, idx: number) => {
+          const stage = stages[item.id] ?? "raw";
+          const isReversed = idx % 2 === 1;
+          return (
+            <section
+              key={item.id}
+              id={item.id}
+              ref={(el) => {
+                sectionRefs.current[item.id] = el;
+              }}
+              data-discipline-id={item.id}
+              className={`discipline-section stage-${stage}${isReversed ? " is-reversed" : ""}`}
+              aria-labelledby={`heading-${item.id}`}
+            >
+              <div className="discipline-row">
+                <div className="discipline-copy">
+                  <h2 id={`heading-${item.id}`}>{item.title}</h2>
+                  <p>{item.summary}</p>
+                  <div className="discipline-actions">
+                    <Link className="btn-modern" to={item.ctaUrl}>
+                      {item.ctaLabel} <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
 
-      <section className="statement-band">
-        <div className="page-shell statement-inner">
-          <span className="eyebrow">Across the work</span>
-          <p>Websites, software, developer tools, UI/UX design, and digital experiences.</p>
-        </div>
-      </section>
+                <Link
+                  to={item.ctaUrl}
+                  className={`discipline-visual kind-${item.kind}`}
+                  aria-label={item.ctaLabel}
+                >
+                  <div className="discipline-visual-inner">
+                    {item.image && (
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt || item.title}
+                        loading="lazy"
+                        width={1200}
+                        height={760}
+                      />
+                    )}
+                    <span className="edit-reticle" aria-hidden="true" />
+                  </div>
+                </Link>
+              </div>
+            </section>
+          );
+        })}
+      </div>
 
-      <section className="section-block practice-section page-shell">
-        <div className="section-heading">
-          <div><span className="eyebrow">Practice</span><h2>Two ways in.</h2></div>
-        </div>
-        <div className="practice-list">
-          <Link to="/development" className="practice-row">
-            <span className="row-number">01</span>
-            <div><h3>Development</h3><p>Websites, applications, software, and the systems that make digital products work.</p></div>
-            <ArrowUpRight className="row-arrow" size={18} />
-          </Link>
-          <Link to="/design" className="practice-row">
-            <span className="row-number">02</span>
-            <div><h3>Interface design</h3><p>Thoughtful UI/UX design, from information structure to responsive interface details.</p></div>
-            <ArrowUpRight className="row-arrow" size={18} />
-          </Link>
-        </div>
-      </section>
+      <SectionRenderer sections={homePage.sections} />
 
-      {populatedDevelopment.length > 0 && (
-        <section className="section-block capabilities-section page-shell">
-          <span className="eyebrow">Development</span>
-          <h2>Tools and technologies</h2>
-          <div className="capability-list">{populatedDevelopment.map((group) => <p key={group.title}><b>{group.title}</b>{group.items.map((item) => item.name).join(" · ")}</p>)}</div>
-        </section>
-      )}
-      {designAreas.length > 0 && (
-        <section className="section-block design-overview page-shell">
-          <div><span className="eyebrow">Design</span><h2>Interface, from first sketch to final detail.</h2></div>
-          <Link className="text-link" to="/design">About design <ArrowUpRight size={15} /></Link>
-        </section>
-      )}
-    </>
+      <div className="shell home-mdx-wrap">
+        <MdxBody Component={HomeBody} />
+      </div>
+    </div>
   );
 }

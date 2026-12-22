@@ -1,28 +1,25 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { site } from "../../data/site";
-import { socialLinks } from "../../data/social";
+import { fillTokens, footer, navigation } from "../../content";
 
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="site-footer">
-      <div className="footer-cta">
-        <div>
-          <span className="eyebrow">Next step</span>
-          <h2>Have a project<br />in mind?</h2>
+      <div className="shell footer-inner">
+        <div className="footer-left">
+          <span>{fillTokens(footer.copyrightText, { year })}</span>
+          {footer.metaRight && <span className="footer-sep" aria-hidden="true">·</span>}
+          {footer.metaRight && <span>{footer.metaRight}</span>}
         </div>
-        <Link className="button button-dark" to="/contact">
-          Get in touch <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
-      </div>
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <div className="footer-links">
-          {socialLinks.map((item) => (
-            <a key={item.label} href={item.url} target="_blank" rel="noreferrer">{item.label}</a>
+
+        <nav className="footer-nav" aria-label="Footer navigation">
+          {navigation.links.map((item) => (
+            <Link key={item.label} to={item.url}>
+              {item.label}
+            </Link>
           ))}
-          <span>{site.title} · {site.location}</span>
-        </div>
+        </nav>
       </div>
     </footer>
   );

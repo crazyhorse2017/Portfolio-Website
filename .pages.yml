@@ -1,0 +1,1763 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: home-page
+    label: Home page
+    type: file
+    path: content/pages/home.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: hero
+        label: Hero section
+        type: object
+        fields:
+          - name: headlineLines
+            label: Headline lines
+            type: string
+            list: true
+          - name: intro
+            label: Introduction
+            type: text
+          - name: primaryCtaLabel
+            label: Primary CTA label
+            type: string
+          - name: primaryCtaUrl
+            label: Primary CTA URL or #anchor
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary CTA label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary CTA URL
+            type: string
+      - name: disciplines
+        label: Homepage discipline sections
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Anchor ID
+            type: string
+            required: true
+          - name: title
+            label: Section heading
+            type: string
+            required: true
+          - name: summary
+            label: Short description
+            type: text
+            required: true
+          - name: ctaLabel
+            label: Button label
+            type: string
+          - name: ctaUrl
+            label: Page URL
+            type: string
+          - name: image
+            label: Preview image
+            type: image
+          - name: imageAlt
+            label: Preview image alt text
+            type: string
+          - name: kind
+            label: Visual edit style
+            type: select
+            options:
+              values:
+                - web-dev
+                - ux-ui
+                - photo-editing
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Optional extra homepage content (MDX)
+        type: rich-text
+
+  - name: web-dev-page
+    label: Web Dev page
+    type: file
+    path: content/pages/web-dev.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: heading
+        label: Page heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: showFeaturedProjects
+        label: Show published projects on this page
+        type: boolean
+      - name: highlights
+        label: Focus areas
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: detail
+            label: Description
+            type: text
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Page body (MDX)
+        type: rich-text
+
+  - name: ux-ui-page
+    label: UX/UI page
+    type: file
+    path: content/pages/ux-ui.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: heading
+        label: Page heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: highlights
+        label: Focus areas
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: detail
+            label: Description
+            type: text
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Page body (MDX)
+        type: rich-text
+
+  - name: photo-editing-page
+    label: Photo Editing page
+    type: file
+    path: content/pages/photo-editing.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: heading
+        label: Page heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: highlights
+        label: Focus areas
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: detail
+            label: Description
+            type: text
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Page body (MDX)
+        type: rich-text
+
+  - name: practice-page
+    label: Practice page
+    type: file
+    path: content/pages/practice.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: heading
+        label: Page heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: services
+        label: Core capabilities
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: detail
+            label: Short description
+            type: text
+      - name: principlesHeading
+        label: Approach heading
+        type: string
+      - name: principles
+        label: Working principles
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: detail
+            label: Description
+            type: text
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Additional notes (MDX)
+        type: rich-text
+
+  - name: contact-page
+    label: Contact page
+    type: file
+    path: content/pages/contact.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: heading
+        label: Page heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: email
+        label: "Email address (used for mailto: envelope icon)"
+        type: string
+      - name: socials
+        label: Platform icon links (8 official SVG logos)
+        type: object
+        list: true
+        fields:
+          - name: platform
+            label: Platform logo
+            type: select
+            options:
+              values:
+                - github
+                - linkedin
+                - x
+                - instagram
+                - reddit
+                - facebook
+                - whatsapp
+                - email
+          - name: label
+            label: Accessible label
+            type: string
+            required: true
+          - name: url
+            label: "Profile URL or mailto: link"
+            type: string
+            required: true
+      - name: formMode
+        label: Contact form mode
+        type: select
+        options:
+          values:
+            - custom
+            - tally-embed
+            - tally-link
+      - name: customForm
+        label: Custom contact form settings
+        type: object
+        fields:
+          - name: nameLabel
+            label: Name field label
+            type: string
+          - name: emailLabel
+            label: Email field label
+            type: string
+          - name: subjectLabel
+            label: Subject field label
+            type: string
+          - name: messageLabel
+            label: Message field label
+            type: string
+          - name: submitLabel
+            label: Submit button label
+            type: string
+          - name: requiredNote
+            label: Required fields helper text
+            type: string
+          - name: endpointUrl
+            label: Form POST endpoint URL (optional — leave blank for copy-draft mode)
+            type: string
+          - name: successTitle
+            label: Sent confirmation heading
+            type: string
+          - name: successMessage
+            label: Sent confirmation text
+            type: string
+          - name: unconnectedTitle
+            label: Draft modal heading
+            type: string
+          - name: unconnectedMessage
+            label: Draft modal text
+            type: text
+      - name: tally
+        label: Tally form settings
+        type: object
+        fields:
+          - name: url
+            label: Tally form URL (e.g. https://tally.so/r/wxyz12)
+            type: string
+          - name: embedHeight
+            label: Embed height in pixels
+            type: number
+          - name: transparentBackground
+            label: Transparent iframe background
+            type: boolean
+          - name: linkHeading
+            label: Card heading (tally-link mode)
+            type: string
+          - name: linkDescription
+            label: Card description (tally-link mode)
+            type: text
+          - name: linkButtonLabel
+            label: Open Tally button label
+            type: string
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Optional additional contact content (MDX)
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{primary}.mdx"
+    view:
+      fields: [title, published, featured, order]
+      primary: title
+      sort: [order, title]
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: slug
+        label: URL slug
+        type: string
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: order
+        label: Sort order
+        type: number
+        default: 10
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: shortDescription
+        label: Short description (1–2 sentences)
+        type: text
+        required: true
+      - name: description
+        label: Detail page summary
+        type: text
+      - name: problem
+        label: Problem
+        type: text
+      - name: execution
+        label: Execution
+        type: text
+      - name: category
+        label: Categories
+        type: string
+        list: true
+      - name: role
+        label: Role
+        type: string
+      - name: status
+        label: Status
+        type: string
+      - name: liveUrl
+        label: Live website URL
+        type: string
+      - name: liveLabel
+        label: Live link label
+        type: string
+      - name: repositoryUrl
+        label: Source repository URL
+        type: string
+      - name: thumbnail
+        label: Main image
+        type: object
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Alt text
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+      - name: badges
+        label: Awards / badges
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Badge image
+            type: image
+            required: true
+          - name: alt
+            label: Alt text
+            type: string
+            required: true
+          - name: href
+            label: Link URL
+            type: string
+            required: true
+      - name: gallery
+        label: Gallery screenshots
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Alt text
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Case study body (MDX)
+        type: rich-text
+
+  - name: custom-pages
+    label: Custom pages
+    type: collection
+    path: content/custom-pages
+    filename: "{primary}.mdx"
+    view:
+      fields: [title, slug, published]
+      primary: title
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+      - name: slug
+        label: URL slug
+        type: string
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+      - name: showInNav
+        label: Show automatically in top navigation
+        type: boolean
+        default: false
+      - name: navLabel
+        label: Navigation label (optional, defaults to page title)
+        type: string
+      - name: description
+        label: Lead description
+        type: text
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: seoDescription
+        label: SEO description
+        type: text
+      - name: sections
+        label: Custom page sections (add, reorder, or hide any section)
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section type
+            type: select
+            required: true
+            options:
+              values:
+                - text-block
+                - split-media
+                - feature-grid
+                - image-gallery
+                - before-after
+                - cta-banner
+                - faq-list
+                - embed
+          - name: enabled
+            label: Visible on page
+            type: boolean
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            type: string
+          - name: inCard
+            label: Wrap section in a glass card
+            type: boolean
+            default: false
+          - name: heading
+            label: Section heading
+            type: string
+          - name: body
+            label: Body copy
+            type: text
+          - name: align
+            label: Text alignment (text-block)
+            type: select
+            options:
+              values:
+                - left
+                - center
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            type: select
+            options:
+              values:
+                - 2
+                - 3
+          - name: imagePosition
+            label: Image side (split-media)
+            type: select
+            options:
+              values:
+                - right
+                - left
+          - name: image
+            label: Image (split-media)
+            type: image
+          - name: imageAlt
+            label: Image alt text (split-media)
+            type: string
+          - name: beforeImage
+            label: Before image (before-after)
+            type: image
+          - name: beforeLabel
+            label: Before label (before-after)
+            type: string
+          - name: afterImage
+            label: After image (before-after)
+            type: image
+          - name: afterLabel
+            label: After label (before-after)
+            type: string
+          - name: caption
+            label: Caption (before-after)
+            type: string
+          - name: ctaLabel
+            label: Primary button label
+            type: string
+          - name: ctaUrl
+            label: Primary button URL
+            type: string
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            type: string
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            type: string
+          - name: embedUrl
+            label: Embed URL (embed)
+            type: string
+          - name: embedHeight
+            label: Embed height in px (embed)
+            type: number
+          - name: items
+            label: Cards or FAQ items (feature-grid & faq-list)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title or question
+                type: string
+                required: true
+              - name: detail
+                label: Description or answer
+                type: text
+              - name: image
+                label: Optional card image (feature-grid)
+                type: image
+              - name: imageAlt
+                label: Image alt text
+                type: string
+              - name: linkLabel
+                label: Optional link label
+                type: string
+              - name: linkUrl
+                label: Optional link URL
+                type: string
+          - name: images
+            label: Gallery images (image-gallery)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+              - name: alt
+                label: Alt text
+                type: string
+              - name: caption
+                label: Caption
+                type: string
+      - name: body
+        label: Page body (MDX)
+        type: rich-text
+
+  - name: not-found-page
+    label: 404 page
+    type: file
+    path: content/pages/not-found.mdx
+    fields:
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: backLabel
+        label: Back button label
+        type: string
+      - name: homeLabel
+        label: Home button label
+        type: string
+
+  - name: site-settings
+    label: Site settings
+    type: file
+    path: content/site/settings.mdx
+    fields:
+      - name: siteName
+        label: Site name
+        type: string
+        required: true
+      - name: roleTitle
+        label: Role / subtitle
+        type: string
+      - name: location
+        label: Short location
+        type: string
+      - name: fullLocation
+        label: Full location
+        type: string
+      - name: seoDescription
+        label: Default SEO description
+        type: text
+      - name: logo
+        label: Logo image
+        type: image
+      - name: favicon
+        label: Favicon image
+        type: image
+      - name: ogImage
+        label: Default Open Graph share image
+        type: image
+
+  - name: site-theme
+    label: Design, Glass & Layout
+    type: file
+    path: content/site/theme.mdx
+    fields:
+      - name: accentColor
+        label: Primary accent color (hex or oklch)
+        type: string
+      - name: secondaryAccent
+        label: Secondary ambient color (hex or oklch)
+        type: string
+      - name: surfaceCanvas
+        label: Page background color
+        type: string
+      - name: surfacePlate
+        label: Secondary surface color
+        type: string
+      - name: inkPrimary
+        label: Primary text color
+        type: string
+      - name: inkSecondary
+        label: Secondary text color
+        type: string
+      - name: inkOnAccent
+        label: Text color on accent
+        type: string
+      - name: borderColor
+        label: Border color
+        type: string
+      - name: displayFont
+        label: Display / heading font
+        type: select
+        options:
+          values:
+            - "Radio Canada Big"
+            - "Inter"
+            - "Space Grotesk"
+            - "Plus Jakarta Sans"
+            - "DM Sans"
+            - "Syne"
+            - "Fraunces"
+      - name: bodyFont
+        label: Body / UI font
+        type: select
+        options:
+          values:
+            - "Radio Canada"
+            - "Inter"
+            - "DM Sans"
+            - "Work Sans"
+            - "Plus Jakarta Sans"
+      - name: monoFont
+        label: Monospace font
+        type: select
+        options:
+          values:
+            - "JetBrains Mono"
+            - "IBM Plex Mono"
+            - "DM Mono"
+      - name: handFont
+        label: Handwritten font
+        type: select
+        options:
+          values:
+            - "Patrick Hand"
+            - "Caveat"
+      - name: maxWidth
+        label: Site max width
+        type: string
+      - name: headerHeight
+        label: Header height
+        type: string
+      - name: borderRadius
+        label: Glass corner radius (e.g. 20px)
+        type: string
+      - name: glassBlur
+        label: Glass blur strength (e.g. 18px)
+        type: string
+      - name: respectReducedMotion
+        label: Respect OS reduced-motion setting
+        type: boolean
+
+  - name: site-navigation
+    label: Navigation
+    type: file
+    path: content/site/navigation.mdx
+    fields:
+      - name: brandName
+        label: Brand text
+        type: string
+      - name: showLogo
+        label: Show logo image
+        type: boolean
+      - name: links
+        label: Navigation links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link label
+            type: string
+            required: true
+          - name: url
+            label: Path or URL
+            type: string
+            required: true
+          - name: style
+            label: Style
+            type: select
+            options:
+              values:
+                - link
+                - cta
+          - name: openInNewTab
+            label: Open in new tab
+            type: boolean
+
+  - name: site-footer
+    label: Footer
+    type: file
+    path: content/site/footer.mdx
+    fields:
+      - name: copyrightText
+        label: Copyright line (supports {year})
+        type: string
+      - name: metaRight
+        label: Location or short note (optional)
+        type: string

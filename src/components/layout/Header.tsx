@@ -1,19 +1,26 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { site } from "../../data/site";
+import { navigation, settings } from "../../content";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const navClass = ({ isActive }: { isActive: boolean }) => `nav-link${isActive ? " is-active" : ""}`;
 
   return (
     <header className="site-header">
-      <div className="header-inner">
-        <Link className="brand" to="/" aria-label={`${site.name}, home`} onClick={() => setMenuOpen(false)}>
-          <img src={site.logo} alt="" className="brand-mark" />
-          <span>{site.name}</span>
+      <div className="shell header-inner">
+        <Link
+          className="brand"
+          to="/"
+          aria-label={`${navigation.brandName || settings.siteName}, home`}
+          onClick={() => setMenuOpen(false)}
+        >
+          {navigation.showLogo !== false && settings.logo && (
+            <img src={settings.logo} alt="" className="brand-mark" width={30} height={30} />
+          )}
+          <span className="brand-name">{navigation.brandName || settings.siteName}</span>
         </Link>
+
         <button
           type="button"
           className="menu-toggle"
@@ -22,17 +29,45 @@ export default function Header() {
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
-        <nav id="primary-navigation" className={`primary-nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-          {site.navigation.map((item) => (
-            <NavLink key={item.to} to={item.to} className={navClass} end={item.to === "/"} onClick={() => setMenuOpen(false)}>
-              {item.label}
-            </NavLink>
-          ))}
-          <Link className="button button-dark header-cta" to="/contact" onClick={() => setMenuOpen(false)}>
-            Let’s talk <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
+
+        <nav
+          id="primary-navigation"
+          className={`primary-nav${menuOpen ? " is-open" : ""}`}
+          aria-label="Main navigation"
+        >
+          {navigation.links.map((item) => {
+            const isExternal = /^https?:\/\//i.test(item.url) || item.openInNewTab;
+            const isCta = item.style === "cta";
+            if (isExternal) {
+              return (
+                <a
+                  key={item.label}
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`nav-link${isCta ? " nav-cta" : ""}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label} <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              );
+            }
+            return (
+              <NavLink
+                key={item.label}
+                to={item.url}
+                className={({ isActive }) =>
+                  `nav-link${isCta ? " nav-cta" : ""}${isActive ? " is-active" : ""}`
+                }
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+                {isCta && <ArrowUpRight size={14} aria-hidden="true" />}
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
     </header>

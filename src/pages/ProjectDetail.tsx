@@ -1,101 +1,225 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useCallback, useState } from "react";
+import { ArrowLeft, ArrowUpRight, Maximize2 } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
+import SectionRenderer from "../components/SectionRenderer";
 import Modal from "../components/ui/Modal";
-import { projects } from "../data/projects";
+import { projects, settings } from "../content";
 import type { ProjectImage } from "../types/content";
 import NotFound from "./NotFound";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const [lightboxImage, setLightboxImage] = useState<ProjectImage | null>(null);
-  const closeLightbox = useCallback(() => setLightboxImage(null), []);
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) return <NotFound title="Project not found" />;
-  const thumbnail = project.thumbnail;
+  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
+
+  const allImages: ProjectImage[] = useMemo(() => {
+    if (!project) return [];
+    const seen = new Set<string>();
+    const list: ProjectImage[] = [];
+    for (const img of [project.thumbnail, ...(project.gallery ?? [])]) {
+      if (img?.src && !seen.has(img.src)) {
+        seen.add(img.src);
+        list.push(img);
+      }
+    }
+    return list;
+  }, [project]);
+
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  const prevImage = useCallback(() => {
+    setLightboxIndex((curr) =>
+      curr === null ? null : (curr - 1 + allImages.length) % allImages.length,
+    );
+  }, [allImages.length]);
+  const nextImage = useCallback(() => {
+    setLightboxIndex((curr) => (curr === null ? null : (curr + 1) % allImages.length));
+  }, [allImages.length]);
+
+  if (!project) return <NotFound title="Project not found." />;
+
+  const nextProject = projects.length > 1 ? projects[(projectIndex + 1) % projects.length] : null;
+  const activeImage = lightboxIndex !== null ? allImages[lightboxIndex] : null;
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
-    description: project.description,
+    description: project.description || project.shortDescription,
     url: project.liveUrl,
-    creator: { "@type": "Person", name: "Alex Rann" },
+    creator: { "@type": "Person", name: settings.siteName },
   };
 
   return (
     <>
       <SEO
-        title={`${project.title} — Alex Rann`}
-        description={project.description}
+        title={`${project.title} — ${settings.siteName}`}
+        description={project.description || project.shortDescription}
         path={`/projects/${project.slug}`}
-        image={thumbnail?.src}
+        image={project.thumbnail.src}
         structuredData={structuredData}
       />
-      <article className="detail-page page-shell">
-        <Link className="back-link" to="/projects"><ArrowLeft size={15} /> All projects</Link>
+
+      <article className="detail-article shell">
+        <Link className="back-link" to="/web-dev">
+          <ArrowLeft size={15} aria-hidden="true" /> Web Dev
+        </Link>
+
         <header className="detail-header">
-          <div className="detail-kicker">{project.category.map((item) => <span key={item}>{item}</span>)}</div>
           <h1>{project.title}</h1>
-          <p className="detail-deck">{project.description}</p>
-          <div className="detail-facts">
-            {project.role && <div><span className="eyebrow">Role</span><p>{project.role}</p></div>}
-            {project.status && <div><span className="eyebrow">Status</span><p>{project.status}</p></div>}
-            {project.technologies?.length ? <div><span className="eyebrow">Technologies</span><p>{project.technologies.join(" · ")}</p></div> : null}
-            {project.liveUrl && <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <ArrowUpRight size={15} /></a>}
-            {project.repositoryUrl && <a className="text-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={15} /></a>}
-          </div>
+          <p className="detail-deck">{project.description || project.shortDescription}</p>
+
+          <dl className="detail-specs">
+            {project.role && (
+              <div>
+                <dt>Role</dt>
+                <dd>{project.role}</dd>
+              </div>
+            )}
+            {project.status && (
+              <div>
+                <dt>Status</dt>
+                <dd>{project.status}</dd>
+              </div>
+            )}
+            {project.category?.length ? (
+              <div>
+                <dt>Focus</dt>
+                <dd>{project.category.join(", ")}</dd>
+              </div>
+            ) : null}
+            {project.liveUrl && (
+              <div>
+                <dt>Live site</dt>
+                <dd>
+                  <a className="inline-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+                    {project.liveLabel ||
+                      project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}{" "}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            )}
+            {project.repositoryUrl && (
+              <div>
+                <dt>Source</dt>
+                <dd>
+                  <a
+                    className="inline-link"
+                    href={project.repositoryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
+
           {project.badges?.length ? (
-            <div className="detail-badges" aria-label="Project awards">
+            <div className="award-strip" aria-label="Project awards">
               {project.badges.map((badge) => (
-                <a key={badge.src} href="https://launchorbit.co/prizm-studios" target="_blank" rel="noreferrer" aria-label={`${badge.alt} — view on Launch Orbit`}>
-                  <img src={badge.src} alt={badge.alt} />
+                <a
+                  key={badge.src}
+                  href={badge.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${badge.alt} — view award`}
+                >
+                  <img src={badge.src} alt={badge.alt} height={42} />
                 </a>
               ))}
             </div>
           ) : null}
         </header>
 
-        {thumbnail ? (
-          <figure className="detail-image">
-            <button type="button" className="detail-image-trigger" aria-label={`Open full-screen image: ${thumbnail.alt}`} onClick={() => setLightboxImage(thumbnail)}>
-              <img src={thumbnail.src} alt={thumbnail.alt} />
-            </button>
-            {thumbnail.caption && <figcaption>{thumbnail.caption}</figcaption>}
-          </figure>
-        ) : (
-          <div className="detail-placeholder" aria-label="Project imagery not supplied">
-            <span className="eyebrow">Project imagery</span>
-            <p>Visuals for this project can be added when they’re ready to share.</p>
-          </div>
+        <figure className="detail-lead-figure">
+          <button
+            type="button"
+            className="figure-trigger"
+            aria-label={`Open full-screen image: ${project.thumbnail.alt}`}
+            onClick={() => setLightboxIndex(0)}
+          >
+            <img src={project.thumbnail.src} alt={project.thumbnail.alt} />
+            <span className="zoom-hint" aria-hidden="true">
+              <Maximize2 size={14} /> Inspect
+            </span>
+          </button>
+          {project.thumbnail.caption && <figcaption>{project.thumbnail.caption}</figcaption>}
+        </figure>
+
+        {(project.problem || project.execution) && (
+          <section className="detail-narrative" aria-label="Problem and execution">
+            {project.problem && (
+              <div className="narrative-col">
+                <h2>The problem</h2>
+                <p>{project.problem}</p>
+              </div>
+            )}
+            {project.execution && (
+              <div className="narrative-col">
+                <h2>The execution</h2>
+                <p>{project.execution}</p>
+              </div>
+            )}
+          </section>
         )}
 
-        {project.overview && <section className="detail-section"><span className="eyebrow">Overview</span><p className="detail-overview">{project.overview}</p></section>}
-        {project.content?.map((section) => (
-          <section className="detail-section" key={section.heading}>
-            <span className="eyebrow">{section.heading}</span><p className="detail-overview">{section.body}</p>
+        <SectionRenderer sections={project.sections} />
+
+        <div className="detail-mdx-wrap">
+          <MdxBody Component={project.Body} />
+        </div>
+
+        {allImages.length > 1 && (
+          <section className="detail-gallery-section" aria-label={`${project.title} screens`}>
+            <h2 className="gallery-heading">Interface details</h2>
+            <div className="detail-gallery-grid">
+              {allImages.slice(1).map((image, idx) => (
+                <figure key={image.src} className="gallery-plate">
+                  <button
+                    type="button"
+                    className="figure-trigger"
+                    aria-label={`Open full-screen image: ${image.alt}`}
+                    onClick={() => setLightboxIndex(idx + 1)}
+                  >
+                    <img src={image.src} alt={image.alt} loading="lazy" />
+                    <span className="zoom-hint" aria-hidden="true">
+                      <Maximize2 size={14} /> Inspect
+                    </span>
+                  </button>
+                  {image.caption && <figcaption>{image.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
           </section>
-        ))}
-        {project.gallery?.length ? (
-          <section className="detail-gallery" aria-label={`${project.title} image gallery`}>
-            {project.gallery.map((image) => (
-              <figure key={image.src}>
-                <button type="button" className="detail-gallery-trigger" aria-label={`Open full-screen image: ${image.alt}`} onClick={() => setLightboxImage(image)}>
-                  <img src={image.src} alt={image.alt} loading="lazy" />
-                </button>
-                {image.caption && <figcaption>{image.caption}</figcaption>}
-              </figure>
-            ))}
-          </section>
-        ) : null}
-        <div className="detail-next"><span className="eyebrow">More work</span><Link className="text-link" to="/projects">Return to projects <ArrowUpRight size={15} /></Link></div>
+        )}
+
+        {nextProject && (
+          <nav className="detail-next-bar" aria-label="Next project">
+            <Link className="detail-next-link" to={`/projects/${nextProject.slug}`}>
+              <span>{nextProject.title}</span>
+              <ArrowUpRight size={20} aria-hidden="true" />
+            </Link>
+          </nav>
+        )}
       </article>
-      {lightboxImage && (
-        <Modal title={`Image preview: ${lightboxImage.alt}`} variant="lightbox" onClose={closeLightbox}>
+
+      {activeImage && lightboxIndex !== null && (
+        <Modal
+          title={`Image preview: ${activeImage.alt}`}
+          variant="lightbox"
+          onClose={closeLightbox}
+          onPrev={allImages.length > 1 ? prevImage : undefined}
+          onNext={allImages.length > 1 ? nextImage : undefined}
+          counter={`${String(lightboxIndex + 1).padStart(2, "0")} / ${String(allImages.length).padStart(2, "0")}`}
+        >
           <figure className="lightbox-figure">
-            <img src={lightboxImage.src} alt={lightboxImage.alt} />
-            {lightboxImage.caption && <figcaption>{lightboxImage.caption}</figcaption>}
+            <img src={activeImage.src} alt={activeImage.alt} />
+            {activeImage.caption && <figcaption>{activeImage.caption}</figcaption>}
           </figure>
         </Modal>
       )}
