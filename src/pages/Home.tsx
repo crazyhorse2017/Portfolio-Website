@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import MdxBody from "../components/MdxBody";
@@ -125,7 +124,7 @@ export default function Home() {
                   <p>{item.summary}</p>
                   <div className="discipline-actions">
                     <Link className="btn-modern" to={item.ctaUrl}>
-                      {item.ctaLabel} <ArrowUpRight size={15} aria-hidden="true" />
+                      {item.ctaLabel}
                     </Link>
                   </div>
                 </div>

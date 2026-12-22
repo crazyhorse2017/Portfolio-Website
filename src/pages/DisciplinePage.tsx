@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
@@ -42,7 +41,7 @@ export default function DisciplinePage({
                 <p>{project.shortDescription}</p>
                 <div className="project-links">
                   <Link className="btn-modern" to={`/projects/${project.slug}`}>
-                    Read case study <ArrowUpRight size={15} aria-hidden="true" />
+                    Read case study
                   </Link>
                   {project.liveUrl && (
                     <a
@@ -51,8 +50,7 @@ export default function DisciplinePage({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {project.liveLabel || "Live site"}{" "}
-                      <ArrowUpRight size={15} aria-hidden="true" />
+                      {project.liveLabel || "Live site"}
                     </a>
                   )}
                 </div>

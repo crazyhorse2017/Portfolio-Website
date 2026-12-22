@@ -1,4 +1,3 @@
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import SEO from "../components/SEO";
 import { notFoundPage } from "../content";
@@ -14,10 +13,10 @@ export default function NotFound({ title }: { title?: string }) {
         <p className="page-deck">{notFoundPage.description}</p>
         <div className="project-links">
           <button type="button" className="btn-outline" onClick={() => navigate(-1)}>
-            <ArrowLeft size={15} aria-hidden="true" /> {notFoundPage.backLabel || "Go back"}
+            {notFoundPage.backLabel || "Go back"}
           </button>
           <Link className="btn-modern" to="/">
-            {notFoundPage.homeLabel || "Home"} <ArrowUpRight size={15} aria-hidden="true" />
+            {notFoundPage.homeLabel || "Home"}
           </Link>
         </div>
       </section>

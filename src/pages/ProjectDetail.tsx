@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Maximize2 } from "lucide-react";
+import { ArrowLeft, Maximize2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import MdxBody from "../components/MdxBody";
@@ -96,8 +96,7 @@ export default function ProjectDetail() {
                 <dd>
                   <a className="inline-link" href={project.liveUrl} target="_blank" rel="noreferrer">
                     {project.liveLabel ||
-                      project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}{" "}
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                      project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                   </a>
                 </dd>
               </div>
@@ -112,7 +111,7 @@ export default function ProjectDetail() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Repository <ArrowUpRight size={14} aria-hidden="true" />
+                    Repository
                   </a>
                 </dd>
               </div>
@@ -202,7 +201,6 @@ export default function ProjectDetail() {
           <nav className="detail-next-bar" aria-label="Next project">
             <Link className="detail-next-link" to={`/projects/${nextProject.slug}`}>
               <span>{nextProject.title}</span>
-              <ArrowUpRight size={20} aria-hidden="true" />
             </Link>
           </nav>
         )}

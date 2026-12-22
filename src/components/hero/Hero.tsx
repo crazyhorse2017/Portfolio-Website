@@ -1,4 +1,3 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { homePage } from "../../content";
 
@@ -7,10 +6,6 @@ function PrimaryCreativeCta({ label, url }: { label: string; url: string }) {
     <>
       <span className="cta-sheen" aria-hidden="true" />
       <span className="cta-label">{label}</span>
-      <span className="cta-orb" aria-hidden="true">
-        <ArrowDown size={15} className="cta-arrow-a" />
-        <ArrowDown size={15} className="cta-arrow-b" />
-      </span>
     </>
   );
 
@@ -29,35 +24,23 @@ function PrimaryCreativeCta({ label, url }: { label: string; url: string }) {
 }
 
 function SecondaryCreativeCta({ label, url }: { label: string; url: string }) {
-  const inner = (
-    <>
-      <span className="cta-pulse" aria-hidden="true" />
-      <span className="cta-label">{label}</span>
-      <span className="cta-arrow-wrap" aria-hidden="true">
-        <ArrowUpRight size={15} />
-      </span>
-    </>
-  );
-
   if (/^https?:\/\//i.test(url)) {
     return (
       <a className="cta-glass-signal" href={url} target="_blank" rel="noreferrer">
-        {inner}
+        <span className="cta-label">{label}</span>
       </a>
     );
   }
   return (
     <Link className="cta-glass-signal" to={url}>
-      {inner}
+      <span className="cta-label">{label}</span>
     </Link>
   );
 }
 
 export default function Hero({ glazed }: { glazed: boolean }) {
   const { hero } = homePage;
-  const lines = hero.headlineLines?.length
-    ? hero.headlineLines
-    : ["Alex", "Rann"];
+  const lines = hero.headlineLines?.length ? hero.headlineLines : ["Alex", "Rann"];
 
   return (
     <section className={`hero-modern shell${glazed ? " is-glazed" : ""}`} aria-label="Introduction">

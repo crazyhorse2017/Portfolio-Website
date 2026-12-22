@@ -1,4 +1,4 @@
-import { ArrowUpRight, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
 import { useCallback, useState, type FormEvent } from "react";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
@@ -173,8 +173,7 @@ export default function Contact() {
                   />
                   <div className="tally-fallback-row">
                     <a className="inline-link" href={tally.url} target="_blank" rel="noreferrer">
-                      {tally.linkButtonLabel || "Open form in a new tab"}{" "}
-                      <ArrowUpRight size={14} aria-hidden="true" />
+                      {tally.linkButtonLabel || "Open form in a new tab"}
                     </a>
                   </div>
                 </>
@@ -196,8 +195,7 @@ export default function Contact() {
               {tally.linkDescription && <p>{tally.linkDescription}</p>}
               {tally.url ? (
                 <a className="btn-modern" href={tally.url} target="_blank" rel="noreferrer">
-                  {tally.linkButtonLabel || "Open Tally form"}{" "}
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  {tally.linkButtonLabel || "Open Tally form"}
                 </a>
               ) : (
                 <p className="field-error">
@@ -269,8 +267,7 @@ export default function Contact() {
 
               <div className="form-submit-row">
                 <button className="btn-modern" type="submit" disabled={submitting}>
-                  {submitting ? "Sending…" : customForm.submitLabel || "Send message"}{" "}
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  {submitting ? "Sending…" : customForm.submitLabel || "Send message"}
                 </button>
                 {customForm.requiredNote && (
                   <span className="form-note">{customForm.requiredNote}</span>

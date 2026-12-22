@@ -1,8 +1,9 @@
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { navigation, settings } from "../../content";
+import LiquidGlassNav from "./LiquidGlassNav";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,10 +27,9 @@ export default function Header() {
     };
   }, [menuOpen]);
 
-  const renderLinks = (isDrawer: boolean) =>
+  const renderDrawerLinks = () =>
     navigation.links.map((item) => {
       const isExternal = /^https?:\/\//i.test(item.url) || item.openInNewTab;
-      const isCta = item.style === "cta";
       if (isExternal) {
         return (
           <a
@@ -37,11 +37,10 @@ export default function Header() {
             href={item.url}
             target="_blank"
             rel="noreferrer"
-            className={`${isDrawer ? "drawer-link" : "nav-link"}${isCta ? " nav-cta" : ""}`}
+            className="drawer-link"
             onClick={() => setMenuOpen(false)}
           >
             <span>{item.label}</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         );
       }
@@ -49,15 +48,11 @@ export default function Header() {
         <NavLink
           key={item.label}
           to={item.url}
-          className={({ isActive }) =>
-            `${isDrawer ? "drawer-link" : "nav-link"}${isCta ? " nav-cta" : ""}${
-              isActive ? " is-active" : ""
-            }`
-          }
+          end={item.url === "/"}
+          className={({ isActive }) => `drawer-link${isActive ? " is-active" : ""}`}
           onClick={() => setMenuOpen(false)}
         >
           <span>{item.label}</span>
-          {isCta && <ArrowUpRight size={15} aria-hidden="true" />}
         </NavLink>
       );
     });
@@ -89,9 +84,7 @@ export default function Header() {
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <nav className="primary-nav" aria-label="Main navigation">
-            {renderLinks(false)}
-          </nav>
+          <LiquidGlassNav links={navigation.links} />
         </div>
       </header>
 
@@ -108,7 +101,7 @@ export default function Header() {
               className="mobile-nav-drawer"
               aria-label="Mobile navigation"
             >
-              {renderLinks(true)}
+              {renderDrawerLinks()}
             </nav>
           </>,
           document.body,

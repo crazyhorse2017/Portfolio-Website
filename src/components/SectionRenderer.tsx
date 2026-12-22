@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown, Maximize2, MoveHorizontal } from "lucide-react";
+import { ChevronDown, Maximize2, MoveHorizontal } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import type { PageSection, PageSectionImage } from "../types/content";
@@ -17,7 +17,7 @@ function SmartLink({
   if (url.startsWith("#")) {
     return (
       <a className={className} href={url}>
-        {label} <ArrowUpRight size={15} aria-hidden="true" />
+        {label}
       </a>
     );
   }
@@ -29,13 +29,13 @@ function SmartLink({
         target={url.startsWith("mailto:") ? undefined : "_blank"}
         rel={url.startsWith("mailto:") ? undefined : "noreferrer"}
       >
-        {label} <ArrowUpRight size={15} aria-hidden="true" />
+        {label}
       </a>
     );
   }
   return (
     <Link className={className} to={url}>
-      {label} <ArrowUpRight size={15} aria-hidden="true" />
+      {label}
     </Link>
   );
 }
