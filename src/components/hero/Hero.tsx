@@ -57,7 +57,7 @@ export default function Hero({ glazed }: { glazed: boolean }) {
   const { hero } = homePage;
   const lines = hero.headlineLines?.length
     ? hero.headlineLines
-    : ["Alex Rann", "builds & refines", "digital craft."];
+    : ["Alex", "Rann"];
 
   return (
     <section className={`hero-modern shell${glazed ? " is-glazed" : ""}`} aria-label="Introduction">

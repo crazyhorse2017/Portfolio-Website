@@ -13,6 +13,7 @@ type SectionStage = "raw" | "editing" | "glazed";
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const triggeredSections = useRef<Set<string>>(new Set());
   const timersRef = useRef<number[]>([]);
 
   const [heroGlazed, setHeroGlazed] = useState(false);
@@ -34,24 +35,47 @@ export default function Home() {
 
     document.documentElement.style.setProperty("--home-color-progress", "0");
     document.documentElement.dataset.homeGlass = "raw";
+    triggeredSections.current.clear();
 
     let rafId: number | null = null;
-    let heroTimer: number | null = null;
     let heroTriggered = false;
 
     const updateScroll = () => {
       rafId = null;
       const scrollY = window.scrollY;
-      const progress = Math.min(1, Math.max(0, scrollY / 460));
+      // Vividly color the hero diagram early in the scroll while it's still clearly visible
+      const progress = Math.min(1, Math.max(0, scrollY / 280));
       document.documentElement.style.setProperty("--home-color-progress", progress.toFixed(4));
 
-      if (progress >= 0.42 && !heroTriggered) {
+      if (scrollY >= 110 && !heroTriggered) {
         heroTriggered = true;
-        heroTimer = window.setTimeout(() => {
+        const heroTimer = window.setTimeout(() => {
           document.documentElement.dataset.homeGlass = "ready";
           setHeroGlazed(true);
-        }, 420);
+        }, 380);
         timersRef.current.push(heroTimer);
+      }
+
+      // Keep all 3 discipline sections & their images strictly greyscale until scrolled down to them
+      if (scrollY < 45) return;
+
+      const triggerLine = window.innerHeight * 0.54;
+      for (const item of homePage.disciplines) {
+        if (triggeredSections.current.has(item.id)) continue;
+        const el = sectionRefs.current[item.id];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        // Trigger once the section's top reaches the upper-middle of the viewport (or bottom of page)
+        const nearBottom =
+          window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+        if (rect.top <= triggerLine || nearBottom) {
+          triggeredSections.current.add(item.id);
+          setStages((prev) => ({ ...prev, [item.id]: "editing" }));
+          const glazeTimer = window.setTimeout(() => {
+            setStages((curr) => ({ ...curr, [item.id]: "glazed" }));
+          }, 620);
+          timersRef.current.push(glazeTimer);
+        }
       }
     };
 
@@ -64,36 +88,9 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     updateScroll();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const id = (entry.target as HTMLElement).dataset.disciplineId;
-          if (!id) continue;
-
-          setStages((prev) => {
-            if (prev[id]) return prev;
-            const timerId = window.setTimeout(() => {
-              setStages((curr) => ({ ...curr, [id]: "glazed" }));
-            }, 640);
-            timersRef.current.push(timerId);
-            return { ...prev, [id]: "editing" };
-          });
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.24, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    for (const item of homePage.disciplines) {
-      const el = sectionRefs.current[item.id];
-      if (el) observer.observe(el);
-    }
-
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      observer.disconnect();
       for (const id of timersRef.current) window.clearTimeout(id);
       timersRef.current = [];
       document.documentElement.style.removeProperty("--home-color-progress");
