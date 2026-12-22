@@ -19,12 +19,11 @@ type AutoDragState = {
 };
 
 /**
- * Generates a physically-derived Snell's Law refraction displacement map for a
- * rounded-capsule convex glass lens (air IOR 1.0 -> crown glass IOR 1.52).
- * Red encodes horizontal UV refraction, Green encodes vertical UV refraction.
- * Neutral 128 = zero displacement.
+ * Generates a static Snell's Law refraction displacement map for a rounded-capsule
+ * convex glass lens (air IOR 1.0 -> crown glass IOR 1.52).
+ * Generated ONCE and cached on the lens element (never re-uploaded during animation!).
  */
-function buildSnellRefractionMap(width = 256, height = 80): string {
+function buildSnellRefractionMap(width = 192, height = 64): string {
   if (typeof document === "undefined") return "";
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -39,7 +38,7 @@ function buildSnellRefractionMap(width = 256, height = 80): string {
   const halfW = 0.5 * aspect;
   const radius = halfH;
   const straightHalf = Math.max(0, halfW - radius);
-  const bevel = 0.36;
+  const bevel = 0.38;
   const iorRatio = 1.0 / 1.52;
 
   for (let py = 0; py < height; py++) {
@@ -63,16 +62,16 @@ function buildSnellRefractionMap(width = 256, height = 80): string {
 
         if (depth < bevel) {
           const t = 1 - depth / bevel;
-          const sinTheta1 = Math.min(0.96, t * 0.95);
+          const sinTheta1 = Math.min(0.95, t * 0.94);
           const sinTheta2 = sinTheta1 * iorRatio;
-          const cosTheta1 = Math.sqrt(Math.max(0.02, 1 - sinTheta1 * sinTheta1));
-          const cosTheta2 = Math.sqrt(Math.max(0.02, 1 - sinTheta2 * sinTheta2));
-          const bend = Math.min(1, (sinTheta1 / cosTheta1 - sinTheta2 / cosTheta2) * 0.48);
+          const cosTheta1 = Math.sqrt(Math.max(0.03, 1 - sinTheta1 * sinTheta1));
+          const cosTheta2 = Math.sqrt(Math.max(0.03, 1 - sinTheta2 * sinTheta2));
+          const bend = Math.min(1, (sinTheta1 / cosTheta1 - sinTheta2 / cosTheta2) * 0.45);
           dx = gx * bend;
           dy = gy * bend;
         } else {
-          dx = (nx / halfW) * 0.16;
-          dy = (ny / halfH) * 0.16;
+          dx = (nx / halfW) * 0.14;
+          dy = (ny / halfH) * 0.14;
         }
       }
 
@@ -101,13 +100,13 @@ function getActiveIndex(links: NavLinkItem[], pathname: string): number {
   return prefix >= 0 ? prefix : 0;
 }
 
-/** Ultra-smooth sinusoidal ease — starts moving gently at t=0, lands with zero jerk at t=1 */
+/** Smooth cubic/sine hybrid ease — responsive start, silky finish */
 function easeInOutSine(t: number): number {
   const x = Math.max(0, Math.min(1, t));
   return 0.5 - 0.5 * Math.cos(Math.PI * x);
 }
 
-/** C-infinity smooth bell curve: sin²(πt) has zero slope at both t=0 and t=1 — zero plop! */
+/** C-infinity smooth bell curve: sin²(πt) has exact zero slope at start & end */
 function smoothLiftBell(t: number): number {
   const x = Math.max(0, Math.min(1, t));
   const s = Math.sin(Math.PI * x);
@@ -118,37 +117,28 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
   const location = useLocation();
   const navigate = useNavigate();
   const rawId = useId();
-  const filterId = `liquid-glass-refract-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const grainId = `liquid-glass-grain-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const filterId = `lg-refract-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const railRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const metricsRef = useRef<LinkMetric[]>([]);
-  const filterRef = useRef<SVGFilterElement>(null);
-  const feImageRef = useRef<SVGFEImageElement>(null);
+  const railWidthRef = useRef(500);
   const mainDispRef = useRef<SVGFEDisplacementMapElement>(null);
-  const redDispRef = useRef<SVGFEDisplacementMapElement>(null);
-  const blueDispRef = useRef<SVGFEDisplacementMapElement>(null);
 
   const activeIndex = getActiveIndex(links, location.pathname);
 
-  // Silky critically-damped continuous physics state
+  // Pure GPU rAF state (zero DOM measurements inside rAF!)
   const posX = useRef(5);
   const targetX = useRef(5);
   const velX = useRef(0);
   const curW = useRef(76);
   const targetW = useRef(76);
   const velW = useRef(0);
-
-  // Continuous 0..1 glass pop-up / lift / refraction energy
   const lift = useRef(0);
-  const dispScale = useRef(3.2);
+  const dispScale = useRef(0);
   const lastFrameTime = useRef<number | null>(null);
 
-  // Automated drag-glide timeline (identical optical pop-up, expansion, and refraction as manual drag!)
   const autoDragRef = useRef<AutoDragState | null>(null);
-
-  // Pointer interaction state
   const pointerDownRef = useRef(false);
   const activePointerId = useRef<number | null>(null);
   const isDraggingRef = useRef(false);
@@ -165,7 +155,7 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
 
-  const refractionMapUrl = useMemo(() => buildSnellRefractionMap(256, 80), []);
+  const refractionMapUrl = useMemo(() => buildSnellRefractionMap(192, 64), []);
 
   const findNearestMetric = useCallback((centerX: number): { index: number; width: number } => {
     const list = metricsRef.current;
@@ -190,61 +180,56 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
     return { index: bestIdx, width: list[bestIdx].width };
   }, []);
 
+  /**
+   * Pure GPU-composited frame update:
+   * - Zero clientWidth/getBoundingClientRect reads (zero forced reflow!)
+   * - Zero <feImage> DOM attribute churn (static 100% map inside moving lens viewport!)
+   * - Pure translate3d + scale transforms on GPU layers
+   */
   const applyVars = useCallback((x: number, w: number, vx: number, liftAmt: number, disp: number) => {
     const rail = railRef.current;
     if (!rail) return;
-    const railW = rail.clientWidth || 1;
-    const railH = rail.clientHeight || 48;
+    const railW = railWidthRef.current;
 
-    const expandX = liftAmt * 7;
+    const expandX = liftAmt * 6;
     const visualX = Math.max(2, x - expandX);
     const visualW = Math.min(railW - visualX - 2, w + expandX * 2);
-    const clipRight = Math.max(0, railW - (visualX + visualW));
-    const specularShift = Math.max(-22, Math.min(22, vx * 0.04));
+    const specularShift = Math.max(-18, Math.min(18, vx * 0.03));
 
     const scaleX = 1 + liftAmt * 0.035;
-    const scaleY = 1 + liftAmt * 0.24;
-    const liftY = -liftAmt * 2.2;
-    const textScaleX = 1 + liftAmt * 0.065;
-    const textScaleY = 1 + liftAmt * 0.095;
-    const maskInsetY = Math.max(0, 4 * (1 - liftAmt));
+    const scaleY = 1 + liftAmt * 0.22;
+    const liftY = -liftAmt * 2;
+    const textScaleX = 1 + liftAmt * 0.06;
+    const textScaleY = 1 + liftAmt * 0.09;
+    // Chromatic dispersion offset in px (GPU text-shadow — zero extra SVG passes!)
+    const chromaPx = liftAmt * 1.35 + Math.min(0.8, Math.abs(vx) * 0.0012);
 
     rail.style.setProperty("--pill-x", `${visualX.toFixed(2)}px`);
+    rail.style.setProperty("--pill-neg-x", `${(-visualX + 5).toFixed(2)}px`);
     rail.style.setProperty("--pill-w", `${visualW.toFixed(2)}px`);
     rail.style.setProperty("--pill-right-edge", `${(visualX + visualW).toFixed(2)}px`);
-    rail.style.setProperty("--pill-clip-right", `${clipRight.toFixed(2)}px`);
-    rail.style.setProperty("--pill-center-x", `${(visualX + visualW / 2).toFixed(2)}px`);
     rail.style.setProperty("--pill-spec-shift", `${specularShift.toFixed(2)}px`);
     rail.style.setProperty("--pill-scale-x", scaleX.toFixed(4));
     rail.style.setProperty("--pill-scale-y", scaleY.toFixed(4));
     rail.style.setProperty("--pill-lift-y", `${liftY.toFixed(2)}px`);
     rail.style.setProperty("--pill-text-scale-x", textScaleX.toFixed(4));
     rail.style.setProperty("--pill-text-scale-y", textScaleY.toFixed(4));
-    rail.style.setProperty("--pill-mask-y", `${maskInsetY.toFixed(2)}px`);
     rail.style.setProperty("--pill-lift", liftAmt.toFixed(3));
+    rail.style.setProperty("--pill-chroma", `${chromaPx.toFixed(2)}px`);
 
-    if (filterRef.current) {
-      filterRef.current.setAttribute("width", `${railW + 40}`);
-      filterRef.current.setAttribute("height", `${railH + 40}`);
+    // Single lightweight localized Snell displacement scale update
+    if (mainDispRef.current) {
+      mainDispRef.current.setAttribute("scale", disp.toFixed(1));
     }
-    if (feImageRef.current) {
-      feImageRef.current.setAttribute("x", `${visualX.toFixed(2)}`);
-      feImageRef.current.setAttribute("y", "0");
-      feImageRef.current.setAttribute("width", `${visualW.toFixed(2)}`);
-      feImageRef.current.setAttribute("height", `${railH.toFixed(2)}`);
-    }
-    if (mainDispRef.current) mainDispRef.current.setAttribute("scale", disp.toFixed(2));
-    if (redDispRef.current) redDispRef.current.setAttribute("scale", (disp * 1.32).toFixed(2));
-    if (blueDispRef.current) blueDispRef.current.setAttribute("scale", (disp * 0.68).toFixed(2));
   }, []);
 
   const stepPhysics = useCallback(
     (now: number) => {
       const prev = lastFrameTime.current ?? now - 16.67;
       lastFrameTime.current = now;
-      const dt = Math.min(0.04, Math.max(0.001, (now - prev) / 1000));
+      const dt = Math.min(0.034, Math.max(0.001, (now - prev) / 1000));
 
-      // Case A: Unified fast & silky auto-drag (move, swell, refract & settle happen together)
+      // Case A: Fast, silky unified auto-drag on click
       const auto = autoDragRef.current;
       if (auto && !isDraggingRef.current) {
         const rawT = (now - auto.startTime) / auto.duration;
@@ -253,10 +238,9 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         const easedMove = easeInOutSine(clampedT);
         const nextX = auto.fromX + (auto.toX - auto.fromX) * easedMove;
 
-        // Smoothly blend width across intermediate links into exact destination width
         const { width: interpW } = findNearestMetric(nextX + curW.current / 2);
         const blendedTargetW = interpW * (1 - easedMove) + auto.toW * easedMove;
-        const nextW = curW.current + (blendedTargetW - curW.current) * (1 - Math.exp(-16 * dt));
+        const nextW = curW.current + (blendedTargetW - curW.current) * (1 - Math.exp(-22 * dt));
 
         velX.current = (nextX - posX.current) / dt;
         posX.current = nextX;
@@ -264,28 +248,25 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         targetX.current = auto.toX;
         targetW.current = auto.toW;
 
-        // C-infinity sin²(πt) bell curve: zero slope at start AND end — never plops!
         const targetLift = smoothLiftBell(clampedT);
-        lift.current += (targetLift - lift.current) * (1 - Math.exp(-18 * dt));
+        lift.current += (targetLift - lift.current) * (1 - Math.exp(-24 * dt));
 
-        const speedBoost = Math.min(7, Math.abs(velX.current) * 0.008);
-        const desiredDisp = 3.2 + lift.current * 20 + speedBoost;
-        dispScale.current += (desiredDisp - dispScale.current) * (1 - Math.exp(-16 * dt));
+        const desiredDisp = lift.current * 14 + Math.min(5, Math.abs(velX.current) * 0.006);
+        dispScale.current += (desiredDisp - dispScale.current) * (1 - Math.exp(-20 * dt));
 
         applyVars(posX.current, curW.current, velX.current, lift.current, dispScale.current);
 
-        // Seamless handoff into Case B settle when travel completes (NEVER hard-snap lift to 0!)
         if (rawT >= 1) {
           autoDragRef.current = null;
-          velX.current *= 0.25;
+          velX.current *= 0.2;
         }
 
         rafId.current = window.requestAnimationFrame(stepPhysics);
         return;
       }
 
-      // Case B: Manual drag or smooth critically-damped landing (exact zeta=1.0, zero plop!)
-      const omega = isDraggingRef.current ? 17.5 : 13.0;
+      // Case B: Responsive manual drag + crisp critically-damped landing (zeta = 1.0)
+      const omega = isDraggingRef.current ? 26.0 : 18.0;
       const zeta = 1.0;
 
       const accX =
@@ -300,23 +281,22 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
 
       const remainingDist = Math.abs(targetX.current - posX.current);
       const desiredLift = isDraggingRef.current ? 1 : 0;
-      const liftRate = desiredLift > lift.current ? 14 : 9.5;
+      const liftRate = desiredLift > lift.current ? 20 : 13;
       lift.current += (desiredLift - lift.current) * (1 - Math.exp(-liftRate * dt));
 
-      const speedBoost = Math.min(7, Math.abs(velX.current) * 0.008);
-      const desiredDisp = 3.2 + lift.current * 20 + speedBoost;
-      dispScale.current += (desiredDisp - dispScale.current) * (1 - Math.exp(-14 * dt));
+      const desiredDisp = lift.current * 14 + Math.min(5, Math.abs(velX.current) * 0.006);
+      dispScale.current += (desiredDisp - dispScale.current) * (1 - Math.exp(-18 * dt));
 
       applyVars(posX.current, curW.current, velX.current, lift.current, dispScale.current);
 
       const settled =
         !isDraggingRef.current &&
         remainingDist < 0.08 &&
-        Math.abs(velX.current) < 0.25 &&
+        Math.abs(velX.current) < 0.3 &&
         Math.abs(targetW.current - curW.current) < 0.08 &&
-        Math.abs(velW.current) < 0.25 &&
+        Math.abs(velW.current) < 0.3 &&
         lift.current < 0.002 &&
-        Math.abs(dispScale.current - 3.2) < 0.05;
+        dispScale.current < 0.08;
 
       if (settled) {
         posX.current = targetX.current;
@@ -324,8 +304,8 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         velX.current = 0;
         velW.current = 0;
         lift.current = 0;
-        dispScale.current = 3.2;
-        applyVars(posX.current, curW.current, 0, 0, 3.2);
+        dispScale.current = 0;
+        applyVars(posX.current, curW.current, 0, 0, 0);
         lastFrameTime.current = null;
         rafId.current = null;
         return;
@@ -343,9 +323,9 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
       curW.current = targetW.current;
       velX.current = 0;
       velW.current = 0;
-      lift.current = isDraggingRef.current ? 0.6 : 0;
-      dispScale.current = isDraggingRef.current ? 10 : 2;
-      applyVars(posX.current, curW.current, 0, lift.current, dispScale.current);
+      lift.current = isDraggingRef.current ? 0.5 : 0;
+      dispScale.current = 0;
+      applyVars(posX.current, curW.current, 0, lift.current, 0);
       return;
     }
     if (rafId.current === null) {
@@ -366,8 +346,8 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         return;
       }
 
-      // Crisp, fluid duration scaled gently by distance (340ms adjacent -> 490ms full-rail)
-      const duration = Math.min(490, Math.max(340, 310 + distance * 0.42));
+      // Fast, responsive, silky duration (260ms adjacent -> 390ms full-rail)
+      const duration = Math.min(390, Math.max(260, 235 + distance * 0.34));
       autoDragRef.current = {
         startTime: performance.now(),
         duration,
@@ -387,6 +367,8 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
       if (!rail) return;
       const railRect = rail.getBoundingClientRect();
       if (railRect.width === 0) return;
+
+      railWidthRef.current = railRect.width;
 
       const nextMetrics: LinkMetric[] = links.map((item, idx) => {
         const el = itemRefs.current[idx];
@@ -411,12 +393,11 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         curW.current = active.width;
         targetX.current = active.left;
         targetW.current = active.width;
-        applyVars(active.left, active.width, 0, 0, 3.2);
+        applyVars(active.left, active.width, 0, 0, 0);
         setReady(true);
         return;
       }
 
-      // If this route change came from a manual drag drop, just let Case B finish settling down smoothly!
       if (manualDropUrlRef.current === active.url) {
         manualDropUrlRef.current = null;
         targetX.current = active.left;
@@ -425,18 +406,15 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         return;
       }
 
-      // If an auto-drag is already heading to this exact link, let it finish uninterrupted!
       if (autoDragRef.current && Math.abs(autoDragRef.current.toX - active.left) < 2) {
         return;
       }
 
-      // Route changed programmatically (e.g. clicking footer link, hero CTA, or browser back):
-      // auto-drag smoothly to the new active page!
       if (!isDraggingRef.current) {
         startAutoDragTo(active.left, active.width);
       }
     },
-    [activeIndex, applyVars, links, ready, startAutoDragTo],
+    [activeIndex, applyVars, links, ready, schedulePhysics, startAutoDragTo],
   );
 
   useEffect(() => {
@@ -483,7 +461,6 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
     return findNearestMetric(pointerX).index;
   };
 
-  /** Strictly constrain horizontal movement inside the page-link span [first.left, last.right - w] */
   const clampToLinks = (rawX: number, w: number): number => {
     const list = metricsRef.current;
     if (list.length === 0) return rawX;
@@ -524,6 +501,7 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
     if (!rail) return;
 
     const railRect = rail.getBoundingClientRect();
+    railWidthRef.current = railRect.width;
     const pointerX = event.clientX - railRect.left;
     const withinPill = pointerX >= posX.current - 6 && pointerX <= posX.current + curW.current + 6;
 
@@ -599,7 +577,6 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
       return;
     }
 
-    // Normal click on any link: run full choreographed auto-drag!
     if (clickedIdx !== null) {
       suppressNextLinkClick.current = true;
       navigateWithAutoDrag(clickedIdx, true);
@@ -622,7 +599,6 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
       suppressNextLinkClick.current = false;
       return;
     }
-    // Keyboard activation (Enter/Space) also runs the exact same auto-drag!
     navigateWithAutoDrag(idx, true);
   }
 
@@ -640,94 +616,31 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
 
   return (
     <nav className="primary-nav" aria-label="Main navigation">
-      {/* Optical Physics SVG Filter: Pixel-locked Snell's Law Refraction + Chromatic Dispersion + Micro-roughness */}
+      {/* Lightweight single-pass localized Snell's Law filter (static map, zero per-frame re-upload!) */}
       <svg className="liquid-glass-defs" aria-hidden="true" focusable="false">
         <defs>
-          <filter
-            ref={filterRef}
-            id={filterId}
-            filterUnits="userSpaceOnUse"
-            x="-20"
-            y="-20"
-            width="680"
-            height="100"
-            colorInterpolationFilters="sRGB"
-          >
+          <filter id={filterId} x="-6%" y="-20%" width="112%" height="140%">
             {refractionMapUrl && (
               <>
-                <feFlood floodColor="#808080" floodOpacity="1" result="neutralField" />
                 <feImage
-                  ref={feImageRef}
                   href={refractionMapUrl}
                   x="0"
                   y="0"
-                  width="96"
-                  height="44"
+                  width="100%"
+                  height="100%"
                   preserveAspectRatio="none"
-                  result="lensNormal"
-                />
-                <feComposite
-                  in="lensNormal"
-                  in2="neutralField"
-                  operator="over"
                   result="refractMap"
                 />
                 <feDisplacementMap
                   ref={mainDispRef}
                   in="SourceGraphic"
                   in2="refractMap"
-                  scale="3.2"
+                  scale="0"
                   xChannelSelector="R"
                   yChannelSelector="G"
-                  result="dispMain"
                 />
-                <feDisplacementMap
-                  ref={redDispRef}
-                  in="SourceGraphic"
-                  in2="refractMap"
-                  scale="4.2"
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                  result="dispRedRaw"
-                />
-                <feColorMatrix
-                  in="dispRedRaw"
-                  type="matrix"
-                  values="0 0 0 0 0.94  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.34 0"
-                  result="dispRed"
-                />
-                <feDisplacementMap
-                  ref={blueDispRef}
-                  in="SourceGraphic"
-                  in2="refractMap"
-                  scale="2.2"
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                  result="dispBlueRaw"
-                />
-                <feColorMatrix
-                  in="dispBlueRaw"
-                  type="matrix"
-                  values="0 0 0 0 0.10  0 0 0 0 0.56  0 0 0 0 0.98  0 0 0 0.36 0"
-                  result="dispBlue"
-                />
-                <feMerge>
-                  <feMergeNode in="dispBlue" />
-                  <feMergeNode in="dispRed" />
-                  <feMergeNode in="dispMain" />
-                </feMerge>
               </>
             )}
-          </filter>
-
-          <filter id={grainId}>
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.85"
-              numOctaves="2"
-              stitchTiles="stitch"
-            />
-            <feColorMatrix type="saturate" values="0" />
           </filter>
         </defs>
       </svg>
@@ -742,11 +655,6 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
         onPointerCancel={finishDrag}
       >
         <span className="glass-nav-rail-rim" aria-hidden="true" />
-        <span
-          className="glass-nav-rail-grain"
-          style={{ filter: `url(#${grainId})` }}
-          aria-hidden="true"
-        />
 
         {/* Layer 1: Crisp un-distorted nav text outside the glass lens */}
         <div className="glass-nav-items glass-nav-outside-left" aria-hidden="true">
@@ -756,23 +664,14 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
           {renderLabelRow("right")}
         </div>
 
-        {/* Layer 2: Moving Liquid Glass Lens Body */}
-        <div className="glass-lens-pill" aria-hidden="true">
+        {/* Layer 2 + 3 + 4: Single GPU-Composited Moving Liquid Glass Lens (Body + Refracted Text + Fresnel Rim) */}
+        <div className="glass-lens-unit" aria-hidden="true">
           <span className="glass-lens-body" />
-        </div>
-
-        {/* Layer 3: Snell-Refracted & Magnified Text strictly inside the moving glass lens */}
-        <div className="glass-lens-refract-mask" aria-hidden="true">
-          <div
-            className="glass-nav-items glass-nav-items-refracted"
-            style={{ filter: `url(#${filterId})` }}
-          >
-            {renderLabelRow("refract")}
+          <div className="glass-lens-viewport" style={{ filter: `url(#${filterId})` }}>
+            <div className="glass-nav-items glass-nav-items-refracted">
+              {renderLabelRow("refract")}
+            </div>
           </div>
-        </div>
-
-        {/* Layer 4: Grazing-Angle Fresnel Rim & Specular Highlight */}
-        <div className="glass-lens-overlay" aria-hidden="true">
           <span className="glass-lens-fresnel" />
           <span className="glass-lens-specular" />
         </div>

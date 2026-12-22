@@ -314,18 +314,17 @@
 
   .glass-nav-rail {
     --pill-x: 5px;
+    --pill-neg-x: 0px;
     --pill-w: 76px;
     --pill-right-edge: 81px;
-    --pill-clip-right: 0px;
-    --pill-center-x: 43px;
     --pill-spec-shift: 0px;
     --pill-scale-x: 1;
     --pill-scale-y: 1;
     --pill-lift-y: 0px;
     --pill-text-scale-x: 1;
     --pill-text-scale-y: 1;
-    --pill-mask-y: 4px;
     --pill-lift: 0;
+    --pill-chroma: 0px;
 
     position: relative;
     display: inline-flex;
@@ -350,14 +349,13 @@
       0 3px 10px -3px color-mix(in oklch, var(--ink-primary) 9%, transparent),
       inset 0 1px 1px 0 color-mix(in oklch, white 90%, transparent),
       inset 0 -1px 1px 0 color-mix(in oklch, var(--ink-primary) 8%, transparent);
-    transition: background-color 420ms ease, box-shadow 260ms ease, backdrop-filter 420ms ease;
   }
 
   .glass-nav-rail.is-dragging {
     cursor: grabbing;
   }
 
-  /* Grazing-angle Fresnel rim on outer glass rail (bright top-left & bottom-right arcs, subtle sides) */
+  /* Grazing-angle Fresnel rim on outer glass rail */
   .glass-nav-rail-rim {
     position: absolute;
     inset: 0;
@@ -375,16 +373,6 @@
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-  }
-
-  /* Subsurface micro-roughness scatter grain */
-  .glass-nav-rail-grain {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0.045;
-    mix-blend-mode: overlay;
   }
 
   /* Synchronized row geometry shared across outside text, refracted text, and hit links */
@@ -412,7 +400,7 @@
 
   .glass-nav-label {
     color: var(--ink-secondary);
-    transition: color 220ms ease;
+    transition: color 180ms ease;
   }
 
   .glass-nav-label.is-active {
@@ -420,7 +408,7 @@
     font-weight: 600;
   }
 
-  /* Layer 1: Outside-lens crisp text slices (clipped cleanly outside the moving lens) */
+  /* Layer 1: Outside-lens crisp text slices */
   .glass-nav-outside-left,
   .glass-nav-outside-right {
     position: absolute;
@@ -437,34 +425,26 @@
     clip-path: inset(0 0 0 calc(var(--pill-right-edge) - 5px));
   }
 
-  /* Layer 2 & 4: Moving Liquid Glass Lens (continuously driven by rAF spring — zero abrupt CSS snaps!) */
-  .glass-lens-pill,
-  .glass-lens-overlay {
+  /* Single GPU-Composited Moving Liquid Glass Lens Unit (translate3d — zero layout reflow!) */
+  .glass-lens-unit {
     position: absolute;
     top: 5px;
     bottom: 5px;
-    left: var(--pill-x);
+    left: 0;
     width: var(--pill-w);
+    z-index: 3;
     border-radius: 999px;
     pointer-events: none;
     opacity: 0;
     transform-origin: center center;
-    transform: translateY(var(--pill-lift-y)) scale(var(--pill-scale-x), var(--pill-scale-y));
-    transition: opacity 180ms ease;
-    will-change: left, width, transform;
+    transform: translate3d(var(--pill-x), var(--pill-lift-y), 0)
+      scale(var(--pill-scale-x), var(--pill-scale-y));
+    transition: opacity 150ms ease;
+    will-change: transform, width;
   }
 
-  .glass-nav-rail.is-ready .glass-lens-pill,
-  .glass-nav-rail.is-ready .glass-lens-overlay {
+  .glass-nav-rail.is-ready .glass-lens-unit {
     opacity: 1;
-  }
-
-  .glass-lens-pill {
-    z-index: 2;
-  }
-
-  .glass-lens-overlay {
-    z-index: 4;
   }
 
   .glass-lens-body {
@@ -478,7 +458,7 @@
       color-mix(in oklch, white 56%, transparent) 100%
     );
     box-shadow:
-      0 calc(6px + var(--pill-lift) * 11px) calc(18px + var(--pill-lift) * 18px) -6px
+      0 calc(6px + var(--pill-lift) * 11px) calc(18px + var(--pill-lift) * 16px) -6px
         color-mix(in oklch, var(--ink-primary) 26%, transparent),
       0 calc(1px + var(--pill-lift) * 3px) calc(4px + var(--pill-lift) * 8px) -1px
         color-mix(in oklch, var(--accent) 16%, transparent),
@@ -486,30 +466,32 @@
       inset 0 -1.5px 2.5px 0 color-mix(in oklch, var(--accent) 18%, transparent);
   }
 
-  /* Layer 3: Physically Refracted & Magnified Text strictly clipped inside the moving lens */
-  .glass-lens-refract-mask {
+  /* Localized Lens Viewport: fixed 100% static Snell map, inner text counter-translated on GPU! */
+  .glass-lens-viewport {
     position: absolute;
     inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    padding: 5px;
-    clip-path: inset(var(--pill-mask-y) var(--pill-clip-right) var(--pill-mask-y) var(--pill-x) round 999px);
-    will-change: clip-path;
+    border-radius: inherit;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
   }
 
   .glass-nav-items-refracted {
-    transform-origin: var(--pill-center-x) 50%;
-    transform: translateY(calc(var(--pill-lift-y) * 0.65))
+    transform: translate3d(var(--pill-neg-x), 0, 0)
       scale(var(--pill-text-scale-x), var(--pill-text-scale-y));
-    will-change: transform, filter;
+    transform-origin: calc(-1 * var(--pill-neg-x) + var(--pill-w) / 2) 50%;
+    will-change: transform;
   }
 
   .glass-nav-items-refracted .glass-nav-label {
     color: var(--ink-primary);
     font-weight: 600;
+    text-shadow:
+      var(--pill-chroma) 0 0 rgba(235, 68, 48, 0.34),
+      calc(-1 * var(--pill-chroma)) 0 0 rgba(24, 145, 250, 0.36);
   }
 
-  /* Layer 4: True Grazing-Angle Fresnel Rim & Velocity-Reactive Specular Arc */
+  /* Grazing-Angle Fresnel Rim & Velocity-Reactive Specular Arc */
   .glass-lens-fresnel {
     position: absolute;
     inset: 0;
@@ -541,7 +523,7 @@
       rgba(255, 255, 255, 0.16) 55%,
       transparent 100%
     );
-    transform: translateX(var(--pill-spec-shift));
+    transform: translate3d(var(--pill-spec-shift), 0, 0);
     opacity: calc(0.68 + var(--pill-lift) * 0.3);
   }
 
