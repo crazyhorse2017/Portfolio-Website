@@ -129,7 +129,7 @@ export default function ProjectDetail() {
                   rel="noreferrer"
                   aria-label={`${badge.alt} — view award`}
                 >
-                  <img src={badge.src} alt={badge.alt} height={42} />
+                  <img src={badge.src} alt={badge.alt} height={64} />
                 </a>
               ))}
             </div>

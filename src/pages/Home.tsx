@@ -57,9 +57,10 @@ export default function Home() {
       }
 
       // Keep all 3 discipline sections & their images strictly greyscale until scrolled down to them
-      if (scrollY < 45) return;
+      if (scrollY < 40) return;
 
-      const triggerLine = window.innerHeight * 0.54;
+      const triggerRatio = window.innerWidth <= 768 ? 0.68 : 0.54;
+      const triggerLine = window.innerHeight * triggerRatio;
       for (const item of homePage.disciplines) {
         if (triggeredSections.current.has(item.id)) continue;
         const el = sectionRefs.current[item.id];
