@@ -1,7 +1,6 @@
 media:
   input: public/images
   output: /images
-
 content:
   - name: home-page
     label: Home page
@@ -29,7 +28,7 @@ content:
             label: Primary CTA label
             type: string
           - name: primaryCtaUrl
-            label: Primary CTA URL or #anchor
+            label: Primary CTA URL or
             type: string
           - name: secondaryCtaLabel
             label: Secondary CTA label
@@ -74,17 +73,59 @@ content:
                 - web-dev
                 - ux-ui
                 - photo-editing
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
+          - name: detail
+            label: Body text
+            type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -92,7 +133,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -100,23 +143,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -132,10 +215,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -149,29 +242,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -183,7 +321,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -212,7 +350,6 @@ content:
       - name: body
         label: Optional extra homepage content (MDX)
         type: rich-text
-
   - name: web-dev-page
     label: Web Dev page
     type: file
@@ -224,6 +361,10 @@ content:
       - name: seoDescription
         label: SEO description
         type: text
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        type: boolean
+        default: true
       - name: heading
         label: Page heading
         type: string
@@ -234,7 +375,7 @@ content:
         label: Show published projects on this page
         type: boolean
       - name: highlights
-        label: Focus areas
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
         type: object
         list: true
         fields:
@@ -242,20 +383,50 @@ content:
             label: Title
             type: string
             required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
           - name: detail
-            label: Description
+            label: Body text
             type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -263,7 +434,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -271,23 +444,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -303,10 +516,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -320,29 +543,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -354,7 +622,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -383,7 +651,6 @@ content:
       - name: body
         label: Page body (MDX)
         type: rich-text
-
   - name: ux-ui-page
     label: UX/UI page
     type: file
@@ -395,6 +662,10 @@ content:
       - name: seoDescription
         label: SEO description
         type: text
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        type: boolean
+        default: true
       - name: heading
         label: Page heading
         type: string
@@ -402,7 +673,7 @@ content:
         label: Introduction
         type: text
       - name: highlights
-        label: Focus areas
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
         type: object
         list: true
         fields:
@@ -410,20 +681,50 @@ content:
             label: Title
             type: string
             required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
           - name: detail
-            label: Description
+            label: Body text
             type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -431,7 +732,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -439,23 +742,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -471,10 +814,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -488,29 +841,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -522,7 +920,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -551,7 +949,6 @@ content:
       - name: body
         label: Page body (MDX)
         type: rich-text
-
   - name: photo-editing-page
     label: Photo Editing page
     type: file
@@ -563,15 +960,19 @@ content:
       - name: seoDescription
         label: SEO description
         type: text
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        type: boolean
+        default: true
       - name: heading
         label: Page heading (Cooper Black)
         type: string
         default: Photo Gallery
       - name: adobeFontsKitId
-        label: "Adobe Fonts Web Project ID (optional, for Cooper Black via use.typekit.net)"
+        label: Adobe Fonts Web Project ID (optional, for Cooper Black via use.typekit.net)
         type: string
       - name: floors
-        label: "Gallery floors (add or reorder floors — blueprint auto-updates)"
+        label: Gallery floors (add or reorder floors — blueprint auto-updates)
         type: object
         list: true
         fields:
@@ -597,7 +998,7 @@ content:
                 - olive
                 - slate
           - name: rooms
-            label: "Rooms on this floor (1–9 rooms — blueprint layout auto-adapts)"
+            label: Rooms on this floor (1–9 rooms — blueprint layout auto-adapts)
             type: object
             list: true
             fields:
@@ -646,13 +1047,13 @@ content:
                         - portrait
                         - square
                   - name: finalImage
-                    label: "Final edit photo (main display)"
+                    label: Final edit photo (main display)
                     type: image
                   - name: finalLabel
                     label: "Final edit badge label (default: Final Edit)"
                     type: string
                   - name: originalImage
-                    label: "Original photo (optional — enables Before / After slider)"
+                    label: Original photo (optional — enables Before / After slider)
                     type: image
                   - name: originalLabel
                     label: "Original badge label (default: Original)"
@@ -664,16 +1065,16 @@ content:
                     label: Editing / craft note
                     type: text
                   - name: creditAuthor
-                    label: "Source / photographer name (optional)"
+                    label: Source / photographer name (optional)
                     type: string
                   - name: creditSource
-                    label: "Source platform (e.g. Unsplash, optional)"
+                    label: Source platform (e.g. Unsplash, optional)
                     type: string
                   - name: creditUrl
-                    label: "Source attribution URL (optional)"
+                    label: Source attribution URL (optional)
                     type: string
       - name: highlights
-        label: "Focus sections (shown below gallery divider at 2/3 width, alternating left & right edges)"
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
         type: object
         list: true
         fields:
@@ -681,20 +1082,50 @@ content:
             label: Title
             type: string
             required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
           - name: detail
-            label: Description
+            label: Body text
             type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -702,7 +1133,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -710,23 +1143,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -742,10 +1215,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -759,29 +1242,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -793,7 +1321,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -822,7 +1350,6 @@ content:
       - name: body
         label: Page body (MDX)
         type: rich-text
-
   - name: practice-page
     label: Practice page
     type: file
@@ -834,6 +1361,10 @@ content:
       - name: seoDescription
         label: SEO description
         type: text
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        type: boolean
+        default: true
       - name: heading
         label: Page heading
         type: string
@@ -867,17 +1398,59 @@ content:
           - name: detail
             label: Description
             type: text
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
+          - name: detail
+            label: Body text
+            type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -885,7 +1458,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -893,23 +1468,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -925,10 +1540,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -942,29 +1567,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -976,7 +1646,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -1005,7 +1675,6 @@ content:
       - name: body
         label: Additional notes (MDX)
         type: rich-text
-
   - name: contact-page
     label: Contact page
     type: file
@@ -1017,6 +1686,10 @@ content:
       - name: seoDescription
         label: SEO description
         type: text
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        type: boolean
+        default: true
       - name: heading
         label: Page heading
         type: string
@@ -1119,17 +1792,59 @@ content:
           - name: linkButtonLabel
             label: Open Tally button label
             type: string
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
+          - name: detail
+            label: Body text
+            type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -1137,7 +1852,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -1145,23 +1862,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -1177,10 +1934,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -1194,29 +1961,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -1228,7 +2040,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -1257,16 +2069,21 @@ content:
       - name: body
         label: Optional additional contact content (MDX)
         type: rich-text
-
   - name: projects
     label: Projects
     type: collection
     path: content/projects
     filename: "{primary}.mdx"
     view:
-      fields: [title, published, featured, order]
+      fields:
+        - title
+        - published
+        - featured
+        - order
       primary: title
-      sort: [order, title]
+      sort:
+        - order
+        - title
     fields:
       - name: title
         label: Project title
@@ -1370,17 +2187,59 @@ content:
           - name: caption
             label: Caption
             type: string
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
+          - name: detail
+            label: Body text
+            type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -1388,7 +2247,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -1396,23 +2257,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -1428,10 +2329,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -1445,29 +2356,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -1479,7 +2435,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -1508,16 +2464,22 @@ content:
       - name: body
         label: Case study body (MDX)
         type: rich-text
-
   - name: custom-pages
     label: Custom pages
     type: collection
     path: content/custom-pages
     filename: "{primary}.mdx"
     view:
-      fields: [title, slug, published]
+      fields:
+        - title
+        - slug
+        - published
       primary: title
     fields:
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        type: boolean
+        default: true
       - name: title
         label: Page title
         type: string
@@ -1545,17 +2507,59 @@ content:
       - name: seoDescription
         label: SEO description
         type: text
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: subtitle
+            label: Subtitle (optional)
+            type: string
+          - name: detail
+            label: Body text
+            type: text
+          - name: image
+            label: Optional image
+            type: image
+          - name: imageAlt
+            label: Image alt text
+            type: string
+          - name: ctaLabel
+            label: Optional button label
+            type: string
+          - name: ctaUrl
+            label: Optional button URL
+            type: string
+          - name: inCard
+            label: Wrap in frosted glass surface
+            type: boolean
+            default: true
       - name: sections
-        label: Custom page sections (add, reorder, or hide any section)
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
         type: object
         list: true
         fields:
           - name: type
-            label: Section type
+            label: Element / block type
             type: select
             required: true
             options:
               values:
+                - title
+                - subtitle
+                - header
+                - subheader
+                - body-text
+                - rich-text
+                - focus-section
+                - link
+                - button
+                - image
+                - embed
                 - text-block
                 - split-media
                 - feature-grid
@@ -1563,7 +2567,9 @@ content:
                 - before-after
                 - cta-banner
                 - faq-list
-                - embed
+                - callout
+                - divider
+                - spacer
           - name: enabled
             label: Visible on page
             type: boolean
@@ -1571,23 +2577,63 @@ content:
           - name: id
             label: Optional anchor ID (e.g. faq or pricing)
             type: string
+          - name: layoutWidth
+            label: Width & edge alignment
+            type: select
+            default: contained
+            options:
+              values:
+                - contained
+                - full
+                - two-thirds-auto
+                - two-thirds-left
+                - two-thirds-right
           - name: inCard
-            label: Wrap section in a glass card
+            label: Wrap block in frosted glass card
             type: boolean
             default: false
-          - name: heading
-            label: Section heading
-            type: string
-          - name: body
-            label: Body copy
-            type: text
-          - name: align
-            label: Text alignment (text-block)
+          - name: padding
+            label: Vertical padding
             type: select
+            default: normal
+            options:
+              values:
+                - compact
+                - normal
+                - spacious
+          - name: align
+            label: Text alignment
+            type: select
+            default: left
             options:
               values:
                 - left
                 - center
+                - right
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            type: select
+            options:
+              values:
+                - h1
+                - h2
+                - h3
+                - h4
+          - name: heading
+            label: Title / Header / Subheader text
+            type: string
+          - name: subtitle
+            label: Subtitle text
+            type: string
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            type: text
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            type: rich-text
+          - name: attribution
+            label: Quote attribution (callout)
+            type: string
           - name: columns
             label: Columns (feature-grid & image-gallery)
             type: select
@@ -1603,10 +2649,20 @@ content:
                 - right
                 - left
           - name: image
-            label: Image (split-media)
+            label: Image (image, split-media, focus-section)
             type: image
           - name: imageAlt
-            label: Image alt text (split-media)
+            label: Image alt text
+            type: string
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            type: number
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            type: boolean
+            default: false
+          - name: caption
+            label: Image / before-after caption
             type: string
           - name: beforeImage
             label: Before image (before-after)
@@ -1620,29 +2676,74 @@ content:
           - name: afterLabel
             label: After label (before-after)
             type: string
-          - name: caption
-            label: Caption (before-after)
-            type: string
           - name: ctaLabel
-            label: Primary button label
+            label: Primary button or link label
             type: string
           - name: ctaUrl
-            label: Primary button URL
+            label: Primary button or link URL
             type: string
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            type: boolean
+            default: false
           - name: secondaryCtaLabel
             label: Secondary button label
             type: string
           - name: secondaryCtaUrl
             label: Secondary button URL
             type: string
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Button label
+                type: string
+                required: true
+              - name: url
+                label: URL
+                type: string
+                required: true
+              - name: variant
+                label: Style
+                type: select
+                default: primary
+                options:
+                  values:
+                    - primary
+                    - outline
+                    - glass
+                    - link
+              - name: openInNewTab
+                label: Open in new tab
+                type: boolean
+                default: false
           - name: embedUrl
             label: Embed URL (embed)
             type: string
           - name: embedHeight
             label: Embed height in px (embed)
             type: number
+          - name: dividerStyle
+            label: Divider style (divider)
+            type: select
+            default: faded
+            options:
+              values:
+                - faded
+                - hairline
+          - name: spacerSize
+            label: Spacer height (spacer)
+            type: select
+            default: md
+            options:
+              values:
+                - sm
+                - md
+                - lg
           - name: items
-            label: Cards or FAQ items (feature-grid & faq-list)
+            label: Grid items or FAQ rows (feature-grid & faq-list)
             type: object
             list: true
             fields:
@@ -1654,7 +2755,7 @@ content:
                 label: Description or answer
                 type: text
               - name: image
-                label: Optional card image (feature-grid)
+                label: Optional item image (feature-grid)
                 type: image
               - name: imageAlt
                 label: Image alt text
@@ -1683,7 +2784,6 @@ content:
       - name: body
         label: Page body (MDX)
         type: rich-text
-
   - name: not-found-page
     label: 404 page
     type: file
@@ -1704,7 +2804,6 @@ content:
       - name: homeLabel
         label: Home button label
         type: string
-
   - name: site-settings
     label: Site settings
     type: file
@@ -1735,7 +2834,6 @@ content:
       - name: ogImage
         label: Default Open Graph share image
         type: image
-
   - name: site-theme
     label: Design, Glass & Layout
     type: file
@@ -1770,38 +2868,38 @@ content:
         type: select
         options:
           values:
-            - "Radio Canada Big"
-            - "Inter"
-            - "Space Grotesk"
-            - "Plus Jakarta Sans"
-            - "DM Sans"
-            - "Syne"
-            - "Fraunces"
+            - Radio Canada Big
+            - Inter
+            - Space Grotesk
+            - Plus Jakarta Sans
+            - DM Sans
+            - Syne
+            - Fraunces
       - name: bodyFont
         label: Body / UI font
         type: select
         options:
           values:
-            - "Radio Canada"
-            - "Inter"
-            - "DM Sans"
-            - "Work Sans"
-            - "Plus Jakarta Sans"
+            - Radio Canada
+            - Inter
+            - DM Sans
+            - Work Sans
+            - Plus Jakarta Sans
       - name: monoFont
         label: Monospace font
         type: select
         options:
           values:
-            - "JetBrains Mono"
-            - "IBM Plex Mono"
-            - "DM Mono"
+            - JetBrains Mono
+            - IBM Plex Mono
+            - DM Mono
       - name: handFont
         label: Handwritten font
         type: select
         options:
           values:
-            - "Patrick Hand"
-            - "Caveat"
+            - Patrick Hand
+            - Caveat
       - name: maxWidth
         label: Site max width
         type: string
@@ -1817,7 +2915,6 @@ content:
       - name: respectReducedMotion
         label: Respect OS reduced-motion setting
         type: boolean
-
   - name: site-navigation
     label: Navigation
     type: file
@@ -1852,7 +2949,6 @@ content:
           - name: openInNewTab
             label: Open in new tab
             type: boolean
-
   - name: site-footer
     label: Footer
     type: file

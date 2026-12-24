@@ -1,3 +1,4 @@
+import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
 import SectionRenderer from "../components/SectionRenderer";
@@ -12,20 +13,24 @@ export default function Practice() {
         path="/practice"
       />
 
-      <section className="page-header shell practice-minimal-shell">
-        <h1>{practicePage.heading}</h1>
-        {practicePage.intro && <p className="page-deck">{practicePage.intro}</p>}
-      </section>
+      {practicePage.showHeader !== false && (practicePage.heading || practicePage.intro) && (
+        <section className="page-header shell practice-minimal-shell">
+          {practicePage.heading && <h1>{practicePage.heading}</h1>}
+          {practicePage.intro && <p className="page-deck">{practicePage.intro}</p>}
+        </section>
+      )}
 
       <section className="practice-minimal shell practice-minimal-shell" aria-label="Practice overview">
-        <ul className="minimal-service-list">
-          {practicePage.services.map((service) => (
-            <li key={service.title}>
-              <h2>{service.title}</h2>
-              {service.detail && <p>{service.detail}</p>}
-            </li>
-          ))}
-        </ul>
+        {practicePage.services?.length > 0 && (
+          <ul className="minimal-service-list">
+            {practicePage.services.map((service) => (
+              <li key={service.title}>
+                <h2>{service.title}</h2>
+                {service.detail && <p>{service.detail}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {practicePage.principles?.length > 0 && (
           <div className="practice-principles-minimal">
@@ -41,6 +46,8 @@ export default function Practice() {
           </div>
         )}
       </section>
+
+      <FocusBands items={practicePage.highlights} ariaLabel="Focus sections" />
 
       <SectionRenderer sections={practicePage.sections} narrow />
 

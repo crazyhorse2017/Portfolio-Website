@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
 import SectionRenderer from "../components/SectionRenderer";
@@ -152,6 +153,8 @@ export default function Home() {
           );
         })}
       </div>
+
+      <FocusBands items={homePage.highlights} ariaLabel="Focus sections" />
 
       <SectionRenderer sections={homePage.sections} />
 

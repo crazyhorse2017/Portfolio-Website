@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { homePage } from "../../content";
 
@@ -23,17 +24,32 @@ function PrimaryCreativeCta({ label, url }: { label: string; url: string }) {
   );
 }
 
-function SecondaryCreativeCta({ label, url }: { label: string; url: string }) {
-  if (/^https?:\/\//i.test(url)) {
+function SecondaryCreativeCta({ label, url }: { label?: string; url?: string }) {
+  const targetUrl = url?.trim() || "/contact";
+  const accessibleLabel = label?.trim() || "Contact";
+
+  if (/^https?:\/\//i.test(targetUrl)) {
     return (
-      <a className="cta-glass-signal" href={url} target="_blank" rel="noreferrer">
-        <span className="cta-label">{label}</span>
+      <a
+        className="cta-glass-signal"
+        href={targetUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={accessibleLabel}
+        title={accessibleLabel}
+      >
+        <MessageCircle size={19} strokeWidth={1.9} aria-hidden="true" />
       </a>
     );
   }
   return (
-    <Link className="cta-glass-signal" to={url}>
-      <span className="cta-label">{label}</span>
+    <Link
+      className="cta-glass-signal"
+      to={targetUrl}
+      aria-label={accessibleLabel}
+      title={accessibleLabel}
+    >
+      <MessageCircle size={19} strokeWidth={1.9} aria-hidden="true" />
     </Link>
   );
 }

@@ -20,6 +20,17 @@ export type ProjectBadge = {
 };
 
 export type PageSectionType =
+  | "title"
+  | "subtitle"
+  | "header"
+  | "subheader"
+  | "body-text"
+  | "rich-text"
+  | "link"
+  | "button"
+  | "image"
+  | "embed"
+  | "focus-section"
   | "text-block"
   | "split-media"
   | "feature-grid"
@@ -27,7 +38,23 @@ export type PageSectionType =
   | "before-after"
   | "cta-banner"
   | "faq-list"
-  | "embed";
+  | "callout"
+  | "divider"
+  | "spacer";
+
+export type PageSectionWidth =
+  | "contained"
+  | "full"
+  | "two-thirds-auto"
+  | "two-thirds-left"
+  | "two-thirds-right";
+
+export type PageSectionButton = {
+  label: string;
+  url: string;
+  variant?: "primary" | "outline" | "glass" | "link";
+  openInNewTab?: boolean;
+};
 
 export type PageSectionItem = {
   title: string;
@@ -49,17 +76,29 @@ export type PageSection = {
   enabled?: boolean;
   inCard?: boolean;
   id?: string;
-  align?: "left" | "center";
+  layoutWidth?: PageSectionWidth;
+  padding?: "compact" | "normal" | "spacious";
+  align?: "left" | "center" | "right";
+  headingLevel?: "h1" | "h2" | "h3" | "h4";
   columns?: 2 | 3;
   imagePosition?: "right" | "left";
   heading?: string;
+  subtitle?: string;
   body?: string;
+  markdown?: string;
+  attribution?: string;
+  spacerSize?: "sm" | "md" | "lg";
+  dividerStyle?: "faded" | "hairline";
   ctaLabel?: string;
   ctaUrl?: string;
+  ctaOpenInNewTab?: boolean;
   secondaryCtaLabel?: string;
   secondaryCtaUrl?: string;
+  buttons?: PageSectionButton[];
   image?: string;
   imageAlt?: string;
+  imageMaxWidth?: number;
+  zoomable?: boolean;
   beforeImage?: string;
   beforeLabel?: string;
   afterImage?: string;
@@ -91,6 +130,7 @@ export type ProjectFrontmatter = {
   thumbnail: ProjectImage;
   badges?: ProjectBadge[];
   gallery?: ProjectImage[];
+  highlights?: DisciplineHighlight[];
   sections?: PageSection[];
 };
 
@@ -111,6 +151,8 @@ export type CustomPageFrontmatter = {
   description?: string;
   seoTitle?: string;
   seoDescription?: string;
+  showHeader?: boolean;
+  highlights?: DisciplineHighlight[];
   sections?: PageSection[];
 };
 
@@ -192,12 +234,19 @@ export type HomePageData = {
     secondaryCtaUrl: string;
   };
   disciplines: HomeDiscipline[];
+  highlights?: DisciplineHighlight[];
   sections?: PageSection[];
 };
 
 export type DisciplineHighlight = {
   title: string;
-  detail: string;
+  subtitle?: string;
+  detail?: string;
+  image?: string;
+  imageAlt?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  inCard?: boolean;
 };
 
 export type CmsGalleryMood =
@@ -244,6 +293,7 @@ export type CmsGalleryFloor = {
 export type DisciplinePageData = {
   seoTitle: string;
   seoDescription: string;
+  showHeader?: boolean;
   heading: string;
   intro?: string;
   adobeFontsKitId?: string;
@@ -266,11 +316,13 @@ export type PrincipleItem = {
 export type PracticePageData = {
   seoTitle: string;
   seoDescription: string;
+  showHeader?: boolean;
   heading: string;
   intro: string;
   services: ServiceItem[];
   principlesHeading: string;
   principles: PrincipleItem[];
+  highlights?: DisciplineHighlight[];
   sections?: PageSection[];
 };
 
@@ -295,6 +347,7 @@ export type ContactFormMode = "custom" | "tally-embed" | "tally-link";
 export type ContactPageData = {
   seoTitle: string;
   seoDescription: string;
+  showHeader?: boolean;
   heading: string;
   intro: string;
   email?: string;
@@ -314,13 +367,14 @@ export type ContactPageData = {
     unconnectedMessage: string;
   };
   tally: {
-    url: string;
+    url?: string;
     embedHeight: number;
     transparentBackground: boolean;
     linkHeading: string;
     linkDescription: string;
     linkButtonLabel: string;
   };
+  highlights?: DisciplineHighlight[];
   sections?: PageSection[];
 };
 

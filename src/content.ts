@@ -54,8 +54,8 @@ export const ContactBody = contactMod.default as MdxComponent;
 
 export const notFoundPage = notFoundMod.frontmatter as unknown as NotFoundPageData;
 
-const slugify = (value: string) =>
-  value
+const slugify = (value: string | undefined) =>
+  (value ?? "")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -127,7 +127,31 @@ export const navigation: SiteNavigation = {
   links: mergedLinks,
 };
 
-const DEFAULT_FONTS = new Set(["Radio Canada Big", "Radio Canada", "JetBrains Mono", "Patrick Hand"]);
+const DEFAULT_FONTS = new Set([
+  "Cooper Black",
+  "Libre Baskerville",
+  "Caprasimo",
+  "Radio Canada Big",
+  "Radio Canada",
+  "JetBrains Mono",
+  "Patrick Hand",
+]);
+
+function resolveDisplayFontStack(font: string): string {
+  const clean = font.trim();
+  if (clean.toLowerCase() === "cooper black") {
+    return `"cooper-black-std", "Cooper Black", "Caprasimo", Georgia, serif`;
+  }
+  return `"${clean}", Georgia, serif`;
+}
+
+function resolveBodyFontStack(font: string): string {
+  const clean = font.trim();
+  if (clean.toLowerCase() === "libre baskerville") {
+    return `"Libre Baskerville", Georgia, "Times New Roman", serif`;
+  }
+  return `"${clean}", Georgia, serif`;
+}
 
 export function applyCmsTheme() {
   const root = document.documentElement;
@@ -145,16 +169,32 @@ export function applyCmsTheme() {
   if (theme.glassBlur) root.style.setProperty("--glass-blur", theme.glassBlur);
 
   if (theme.displayFont) {
-    root.style.setProperty("--font-display", `"${theme.displayFont}", system-ui, sans-serif`);
+    root.style.setProperty("--font-display", resolveDisplayFontStack(theme.displayFont));
   }
   if (theme.bodyFont) {
-    root.style.setProperty("--font-body", `"${theme.bodyFont}", system-ui, sans-serif`);
+    root.style.setProperty("--font-body", resolveBodyFontStack(theme.bodyFont));
   }
   if (theme.monoFont) {
     root.style.setProperty("--font-mono", `"${theme.monoFont}", ui-monospace, monospace`);
   }
   if (theme.handFont) {
     root.style.setProperty("--font-hand", `"${theme.handFont}", cursive`);
+  }
+
+  // Load Adobe Fonts Typekit kit site-wide when configured in photo-editing.mdx
+  const adobeKit = photoEditingPage.adobeFontsKitId?.trim();
+  if (adobeKit) {
+    const kitElId = "gl-adobe-fonts-kit";
+    let kitLink = document.getElementById(kitElId) as HTMLLinkElement | null;
+    if (!kitLink) {
+      kitLink = document.createElement("link");
+      kitLink.id = kitElId;
+      kitLink.rel = "stylesheet";
+      document.head.append(kitLink);
+    }
+    kitLink.href = adobeKit.startsWith("http")
+      ? adobeKit
+      : `https://use.typekit.net/${encodeURIComponent(adobeKit)}.css`;
   }
 
   const chosenFonts = [theme.displayFont, theme.bodyFont, theme.monoFont, theme.handFont].filter(

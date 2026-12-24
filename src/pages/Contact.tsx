@@ -1,5 +1,6 @@
 import { Copy } from "lucide-react";
 import { useCallback, useState, type FormEvent } from "react";
+import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
 import SectionRenderer from "../components/SectionRenderer";
@@ -12,8 +13,8 @@ type FormFields = { name: string; email: string; subject: string; message: strin
 type FieldErrors = Partial<Record<keyof FormFields, string>>;
 const initialForm: FormFields = { name: "", email: "", subject: "", message: "" };
 
-function buildTallyEmbedUrl(rawUrl: string, transparentBackground: boolean): string {
-  const trimmed = rawUrl.trim();
+function buildTallyEmbedUrl(rawUrl: string | undefined, transparentBackground: boolean): string {
+  const trimmed = typeof rawUrl === "string" ? rawUrl.trim() : "";
   if (!trimmed) return "";
   try {
     const parsed = new URL(trimmed);
@@ -33,7 +34,11 @@ function buildTallyEmbedUrl(rawUrl: string, transparentBackground: boolean): str
 }
 
 export default function Contact() {
-  const { customForm, tally, formMode, socials, email } = contactPage;
+  const customForm = contactPage.customForm ?? ({} as typeof contactPage.customForm);
+  const tally = contactPage.tally ?? ({} as typeof contactPage.tally);
+  const formMode = contactPage.formMode || "custom";
+  const socials = contactPage.socials ?? [];
+  const email = contactPage.email;
 
   const [values, setValues] = useState(initialForm);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -118,7 +123,7 @@ export default function Contact() {
     }
   }
 
-  const tallyEmbedUrl = buildTallyEmbedUrl(tally.url, tally.transparentBackground !== false);
+  const tallyEmbedUrl = buildTallyEmbedUrl(tally?.url, tally?.transparentBackground !== false);
 
   return (
     <>
@@ -128,10 +133,12 @@ export default function Contact() {
         path="/contact"
       />
 
-      <section className="page-header shell contact-narrow">
-        <h1>{contactPage.heading}</h1>
-        {contactPage.intro && <p className="page-deck">{contactPage.intro}</p>}
-      </section>
+      {contactPage.showHeader !== false && (contactPage.heading || contactPage.intro) && (
+        <section className="page-header shell contact-narrow">
+          {contactPage.heading && <h1>{contactPage.heading}</h1>}
+          {contactPage.intro && <p className="page-deck">{contactPage.intro}</p>}
+        </section>
+      )}
 
       <section className="contact-modern shell contact-narrow">
         {/* 8 Official SVG Platform Logos */}
@@ -140,7 +147,7 @@ export default function Contact() {
             const href =
               item.platform === "email" && email
                 ? `mailto:${email}`
-                : item.url;
+                : item.url || "";
             const isMailto = href.startsWith("mailto:");
             return (
               <a
@@ -277,6 +284,8 @@ export default function Contact() {
           )}
         </div>
       </section>
+
+      <FocusBands items={contactPage.highlights} ariaLabel="Focus sections" />
 
       <SectionRenderer sections={contactPage.sections} narrow />
 

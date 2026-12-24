@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAGE WRAPPER, COOPER BLACK HEADER, DIVIDER & 2/3 ALTERNATING FOCUS BANDS
+   PAGE WRAPPER, COOPER BLACK HEADER & DIVIDER
    ========================================================================== */
 
 .gl-page-wrapper {
@@ -38,69 +38,6 @@
     var(--border-hairline, rgba(148, 163, 184, 0.45)) 86%,
     transparent 100%
   );
-}
-
-.gl-focus-stack {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.6rem, 3.5vw, 2.6rem);
-  padding: clamp(2.2rem, 4.5vw, 3.5rem) 0 clamp(2.8rem, 5vw, 4rem);
-}
-
-/* Each focus section fills 2/3 of viewport width, glued alternately to left/right edge */
-.gl-focus-band {
-  width: 66.6667%;
-  background: var(--glass-bg, rgba(255, 255, 255, 0.6));
-  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(145%);
-  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(145%);
-  border-top: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
-  border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
-  box-shadow: var(--glass-shadow, 0 12px 36px -12px rgba(15, 23, 42, 0.1));
-}
-
-.gl-focus-band-left {
-  margin-right: auto;
-  border-left: none;
-  border-right: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
-  border-radius: 0 24px 24px 0;
-}
-
-.gl-focus-band-right {
-  margin-left: auto;
-  border-right: none;
-  border-left: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
-  border-radius: 24px 0 0 24px;
-}
-
-.gl-focus-band-inner {
-  padding: clamp(1.6rem, 3.4vw, 2.6rem) clamp(1.5rem, 4vw, 3.25rem);
-  max-width: 760px;
-}
-
-.gl-focus-band-left .gl-focus-band-inner {
-  margin-left: auto;
-}
-
-.gl-focus-band-right .gl-focus-band-inner {
-  margin-right: auto;
-}
-
-.gl-focus-band h2 {
-  font-family: var(--gl-serif);
-  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary, #111827);
-  margin: 0 0 0.65rem;
-}
-
-.gl-focus-band p {
-  font-family: var(--gl-serif);
-  font-size: clamp(0.92rem, 1.2vw, 1rem);
-  line-height: 1.72;
-  color: var(--ink-secondary, #475569);
-  margin: 0;
 }
 
 /* ==========================================================================
@@ -1863,10 +1800,6 @@
   .gl-room-name {
     font-size: 0.62rem;
     line-height: 1.12;
-  }
-
-  .gl-focus-band {
-    width: 92%;
   }
 
   .gl-room-count,

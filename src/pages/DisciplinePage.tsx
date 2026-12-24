@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
 import SectionRenderer from "../components/SectionRenderer";
@@ -18,10 +19,12 @@ export default function DisciplinePage({
     <>
       <SEO title={data.seoTitle} description={data.seoDescription} path={path} />
 
-      <section className="page-header shell">
-        <h1>{data.heading}</h1>
-        {data.intro && <p className="page-deck">{data.intro}</p>}
-      </section>
+      {data.showHeader !== false && (data.heading || data.intro) && (
+        <section className="page-header shell">
+          {data.heading && <h1>{data.heading}</h1>}
+          {data.intro && <p className="page-deck">{data.intro}</p>}
+        </section>
+      )}
 
       {data.showFeaturedProjects && projects.length > 0 && (
         <section className="discipline-projects shell" aria-label="Featured projects">
@@ -60,18 +63,7 @@ export default function DisciplinePage({
         </section>
       )}
 
-      {data.highlights?.length > 0 && (
-        <section className="discipline-highlights shell" aria-label="Focus areas">
-          <div className="highlight-columns">
-            {data.highlights.map((item) => (
-              <div key={item.title} className="highlight-column">
-                <h2>{item.title}</h2>
-                <p>{item.detail}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <FocusBands items={data.highlights} ariaLabel="Focus areas" />
 
       <SectionRenderer sections={data.sections} />
 

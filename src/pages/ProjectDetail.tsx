@@ -1,6 +1,7 @@
 import { ArrowLeft, Maximize2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
 import SectionRenderer from "../components/SectionRenderer";
@@ -167,12 +168,6 @@ export default function ProjectDetail() {
           </section>
         )}
 
-        <SectionRenderer sections={project.sections} />
-
-        <div className="detail-mdx-wrap">
-          <MdxBody Component={project.Body} />
-        </div>
-
         {allImages.length > 1 && (
           <section className="detail-gallery-section" aria-label={`${project.title} screens`}>
             <h2 className="gallery-heading">Interface details</h2>
@@ -205,6 +200,12 @@ export default function ProjectDetail() {
           </nav>
         )}
       </article>
+
+      <FocusBands items={project.highlights} ariaLabel="Focus sections" />
+      <SectionRenderer sections={project.sections} />
+      <div className="shell detail-mdx-wrap">
+        <MdxBody Component={project.Body} />
+      </div>
 
       {activeImage && lightboxIndex !== null && (
         <Modal

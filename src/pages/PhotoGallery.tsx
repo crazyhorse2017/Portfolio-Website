@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
 import SectionRenderer from "../components/SectionRenderer";
@@ -140,10 +141,12 @@ export default function PhotoGallery({ path = "/photo-editing" }: { path?: strin
         path={path}
       />
 
-      {/* Single Cooper Black Page Header */}
-      <header className="gl-page-hero">
-        <h1 className="gl-page-title">{pageHeading}</h1>
-      </header>
+      {/* Single Cooper Black Page Header (toggleable via Pages CMS) */}
+      {photoEditingPage.showHeader !== false && pageHeading && (
+        <header className="gl-page-hero">
+          <h1 className="gl-page-title">{pageHeading}</h1>
+        </header>
+      )}
 
       {/* Main Glass Louvre Interactive Gallery Feature */}
       <div className="gl-root">
@@ -191,25 +194,8 @@ export default function PhotoGallery({ path = "/photo-editing" }: { path?: strin
       {/* Divider sitting below the gallery feature */}
       <hr className="gl-below-divider" aria-hidden="true" />
 
-      {/* Alternating 2/3-width Focus Sections glued to Left / Right edges */}
-      {focusSections.length > 0 && (
-        <section className="gl-focus-stack" aria-label="Focus sections">
-          {focusSections.map((item, idx) => {
-            const side = idx % 2 === 0 ? "left" : "right";
-            return (
-              <article
-                key={`${item.title}-${idx}`}
-                className={`gl-focus-band gl-focus-band-${side}`}
-              >
-                <div className="gl-focus-band-inner">
-                  <h2>{item.title}</h2>
-                  {item.detail && <p>{item.detail}</p>}
-                </div>
-              </article>
-            );
-          })}
-        </section>
-      )}
+      {/* Universal 2/3-width alternating left/right Focus Sections */}
+      <FocusBands items={focusSections} showDivider={false} ariaLabel="Focus sections" />
 
       {customSections.length > 0 && <SectionRenderer sections={customSections} />}
 

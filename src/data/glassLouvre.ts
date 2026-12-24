@@ -196,8 +196,8 @@ const ACCENT_PRESETS: Record<string, string> = {
 
 const DEFAULT_FLOOR_ACCENTS = ["#38bdf8", "#2dd4bf", "#fb923c", "#a78bfa", "#f472b6", "#facc15"];
 
-function slugify(value: string): string {
-  return value
+function slugify(value: string | undefined): string {
+  return (value ?? "")
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -205,13 +205,14 @@ function slugify(value: string): string {
 }
 
 function resolveAccent(raw: string | undefined, floorIndex: number): string {
-  if (!raw || !raw.trim()) {
+  const clean = typeof raw === "string" ? raw.trim() : "";
+  if (!clean) {
     return DEFAULT_FLOOR_ACCENTS[floorIndex % DEFAULT_FLOOR_ACCENTS.length];
   }
-  const key = raw.trim().toLowerCase();
+  const key = clean.toLowerCase();
   if (key in ACCENT_PRESETS) return ACCENT_PRESETS[key];
-  if (raw.trim().startsWith("#") || raw.trim().startsWith("rgb") || raw.trim().startsWith("oklch")) {
-    return raw.trim();
+  if (clean.startsWith("#") || clean.startsWith("rgb") || clean.startsWith("oklch")) {
+    return clean;
   }
   return DEFAULT_FLOOR_ACCENTS[floorIndex % DEFAULT_FLOOR_ACCENTS.length];
 }
