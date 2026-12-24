@@ -1,0 +1,1968 @@
+/* ==========================================================================
+   PAGE WRAPPER, COOPER BLACK HEADER, DIVIDER & 2/3 ALTERNATING FOCUS BANDS
+   ========================================================================== */
+
+.gl-page-wrapper {
+  width: 100%;
+  overflow-x: clip;
+  --gl-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+}
+
+.gl-page-hero {
+  width: 100%;
+  max-width: var(--max-width, 1280px);
+  margin: 0 auto;
+  padding: clamp(0.95rem, 1.9vw, 1.4rem) var(--gutter, 2rem) clamp(0.85rem, 1.6vw, 1.25rem);
+}
+
+.gl-page-title {
+  margin: 0;
+  padding-bottom: 0.08em;
+  font-family: "cooper-black-std", "Cooper Black", "Caprasimo", Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary, #111827);
+}
+
+.gl-below-divider {
+  border: 0;
+  height: 1px;
+  width: 100%;
+  margin: clamp(3.5rem, 7vh, 5.5rem) 0 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-hairline, rgba(148, 163, 184, 0.45)) 14%,
+    var(--border-hairline, rgba(148, 163, 184, 0.45)) 86%,
+    transparent 100%
+  );
+}
+
+.gl-focus-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3.5vw, 2.6rem);
+  padding: clamp(2.2rem, 4.5vw, 3.5rem) 0 clamp(2.8rem, 5vw, 4rem);
+}
+
+/* Each focus section fills 2/3 of viewport width, glued alternately to left/right edge */
+.gl-focus-band {
+  width: 66.6667%;
+  background: var(--glass-bg, rgba(255, 255, 255, 0.6));
+  backdrop-filter: blur(var(--glass-blur, 18px)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 18px)) saturate(145%);
+  border-top: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
+  border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
+  box-shadow: var(--glass-shadow, 0 12px 36px -12px rgba(15, 23, 42, 0.1));
+}
+
+.gl-focus-band-left {
+  margin-right: auto;
+  border-left: none;
+  border-right: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
+  border-radius: 0 24px 24px 0;
+}
+
+.gl-focus-band-right {
+  margin-left: auto;
+  border-right: none;
+  border-left: 1px solid var(--glass-border, rgba(255, 255, 255, 0.75));
+  border-radius: 24px 0 0 24px;
+}
+
+.gl-focus-band-inner {
+  padding: clamp(1.6rem, 3.4vw, 2.6rem) clamp(1.5rem, 4vw, 3.25rem);
+  max-width: 760px;
+}
+
+.gl-focus-band-left .gl-focus-band-inner {
+  margin-left: auto;
+}
+
+.gl-focus-band-right .gl-focus-band-inner {
+  margin-right: auto;
+}
+
+.gl-focus-band h2 {
+  font-family: var(--gl-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary, #111827);
+  margin: 0 0 0.65rem;
+}
+
+.gl-focus-band p {
+  font-family: var(--gl-serif);
+  font-size: clamp(0.92rem, 1.2vw, 1rem);
+  line-height: 1.72;
+  color: var(--ink-secondary, #475569);
+  margin: 0;
+}
+
+/* ==========================================================================
+   THE GLASS LOUVRE — Scoped Optical Glassmorphism Gallery
+   Strictly scoped under .gl-root so existing global styles and navigation
+   remain untouched.
+   ========================================================================== */
+
+.gl-root {
+  position: relative;
+  width: 100%;
+  min-height: clamp(560px, calc(100dvh - 156px), 740px);
+  background: transparent;
+  color: var(--ink-primary, #111827);
+  overflow: visible;
+  isolation: isolate;
+  font-family: var(--gl-serif);
+  -webkit-font-smoothing: antialiased;
+  /* Static micro-frost noise grain (2.8% opacity) to prevent gradient banding */
+  --gl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  --gl-ease-dive: cubic-bezier(0.22, 1, 0.36, 1);
+  --gl-ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+  --gl-rim-bright: rgba(255, 255, 255, 0.28);
+  --gl-rim-dim: rgba(255, 255, 255, 0.06);
+}
+
+.gl-root *,
+.gl-root *::before,
+.gl-root *::after {
+  box-sizing: border-box;
+}
+
+.gl-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gl-stage-shell {
+  display: grid;
+  grid-template: 1fr / 1fr;
+  min-height: clamp(560px, calc(100dvh - 156px), 740px);
+}
+
+.gl-stage-shell > .gl-blueprint-view,
+.gl-stage-shell > .gl-interior-view {
+  grid-area: 1 / 1;
+}
+
+/* ==========================================================================
+   VIEW 1: ISOMETRIC 3D EXTRUDED GLASS FLOORPLAN
+   ========================================================================== */
+
+.gl-blueprint-view {
+  position: relative;
+  min-height: clamp(540px, calc(100dvh - 178px), 710px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(0.25rem, 0.8vw, 0.6rem) var(--gutter, clamp(1rem, 3.6vw, 3rem)) clamp(4.5rem, 9vh, 6.5rem);
+  z-index: 2;
+  transition: opacity 420ms var(--gl-ease-dive);
+}
+
+.gl-blueprint-view.gl-phase-diving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gl-blueprint-view.gl-phase-ascending {
+  opacity: 1;
+}
+
+/* Blueprint Header & Louvre Floor Switcher (frosted glass sitting directly on the page) */
+.gl-blueprint-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  max-width: var(--max-width, 1280px);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.gl-blueprint-title-group {
+  display: flex;
+  align-items: flex-start;
+  max-width: 560px;
+}
+
+.gl-blueprint-heading {
+  font-family: var(--gl-serif);
+  font-size: clamp(1.22rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+  color: var(--ink-primary, #111827);
+}
+
+.gl-blueprint-sub {
+  margin-top: 0.35rem;
+  font-family: var(--gl-serif);
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-secondary, #475569);
+}
+
+/* ==========================================================================
+   SLIM VERTICAL RIGHT-RAIL FLOOR SWITCHER
+   ========================================================================== */
+
+.gl-vertical-rail {
+  position: absolute;
+  right: clamp(0.25rem, 1.8vw, 1.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.15rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.gl-rail-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary, #111827);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.gl-rail-arrow:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.gl-rail-arrow:disabled {
+  opacity: 0.24;
+  cursor: not-allowed;
+}
+
+.gl-rail-track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem 0;
+}
+
+.gl-rail-dot-btn {
+  width: 28px;
+  min-height: 22px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gl-rail-dot-btn:disabled {
+  cursor: default;
+}
+
+.gl-rail-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.22);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition:
+    width 300ms var(--gl-ease-dive),
+    height 300ms var(--gl-ease-dive),
+    background 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.gl-rail-dot-btn:hover:not(.is-active):not(:disabled) .gl-rail-dot {
+  background: rgba(15, 23, 42, 0.44);
+}
+
+.gl-rail-dot-btn.is-active .gl-rail-dot {
+  width: 11px;
+  height: 26px;
+  background: rgba(125, 211, 252, 0.38);
+  border: 1px solid rgba(56, 189, 248, 0.56);
+  backdrop-filter: blur(8px) saturate(160%);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 10px rgba(56, 189, 248, 0.24);
+}
+
+/* ==========================================================================
+   3D ISOMETRIC ARCHITECTURAL STAGE
+   ========================================================================== */
+
+.gl-iso-stage {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-height: clamp(290px, 44vh, 450px);
+  /* Long architectural focal length keeps every extruded vertical wall strictly plumb (true 90 deg) with zero radial keystone slant */
+  perspective: 6000px;
+  perspective-origin: 50% 50%;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.gl-iso-camera {
+  --slab-size: clamp(275px, 38vw, 450px);
+  position: relative;
+  width: var(--slab-size);
+  height: var(--slab-size);
+  transform-style: preserve-3d;
+  transform: rotateX(55deg) rotateZ(-45deg) translate3d(0, 0, 0);
+  transition: transform 600ms var(--gl-ease-dive);
+  will-change: transform;
+}
+
+.gl-blueprint-view.gl-phase-diving .gl-iso-camera {
+  transform: rotateX(8deg) rotateZ(0deg) scale(2.55)
+    translate3d(var(--gl-dive-x, 0%), var(--gl-dive-y, 0%), 150px);
+}
+
+/* Stacked Translucent Floor Slabs
+   IMPORTANT: Never set opacity < 1, filter, backdrop-filter, or overflow: hidden
+   on preserve-3d wrappers (.gl-floor-slab, .gl-room, .gl-walls-shell) or browsers
+   flatten 3D child walls until transitions finish. Fade only the 2D leaf surfaces. */
+.gl-floor-slab {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* Generous Z-separation so the lower floor reads unmistakably as a physical deck underneath */
+  transform: translate3d(0, 0, calc(var(--slab-delta, 0) * 144px));
+  transition: transform 520ms var(--gl-ease-dive);
+  pointer-events: none;
+  --leaf-plate-opacity: 1;
+  --leaf-edge-opacity: 1;
+  --leaf-floor-opacity: 1;
+  --leaf-wall-opacity: 1;
+  --leaf-detail-opacity: 1;
+}
+
+.gl-floor-slab.is-active {
+  pointer-events: auto;
+  z-index: 3;
+}
+
+/* Single physical smoked-glass deck directly beneath active floor (crisp bevels, no blurry shadow bleed, walls faded to 0) */
+.gl-floor-slab.is-below {
+  z-index: 1;
+  --leaf-plate-opacity: 0.56;
+  --leaf-edge-opacity: 0.82;
+  --leaf-floor-opacity: 0.36;
+  --leaf-wall-opacity: 0;
+  --leaf-detail-opacity: 0;
+}
+
+.gl-floor-slab.is-hidden-below {
+  transform: translate3d(0, 0, -210px);
+  z-index: 0;
+  --leaf-plate-opacity: 0;
+  --leaf-edge-opacity: 0;
+  --leaf-floor-opacity: 0;
+  --leaf-wall-opacity: 0;
+  --leaf-detail-opacity: 0;
+}
+
+.gl-floor-slab.is-above {
+  transform: translate3d(0, 0, 190px);
+  z-index: 4;
+  --leaf-plate-opacity: 0;
+  --leaf-edge-opacity: 0;
+  --leaf-floor-opacity: 0;
+  --leaf-wall-opacity: 0;
+  --leaf-detail-opacity: 0;
+}
+
+/* Uniform Neutral Dark Smoked-Glass Floor Slab Plate + All 4 Mitered Extruded Bevel Edges */
+.gl-slab-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  opacity: var(--leaf-plate-opacity, 1);
+  transition: opacity 380ms var(--gl-ease-dive);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(26, 33, 46, 0.92) 0%,
+      rgba(15, 20, 30, 0.95) 52%,
+      rgba(10, 14, 22, 0.97) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0 1px,
+      transparent 1px 28px
+    );
+  border-top: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.24);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  /* Tight crisp architectural edge (no blurred drop shadow bleeding onto the lower deck) */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 6px -2px rgba(10, 14, 22, 0.24);
+}
+
+.gl-slab-thickness {
+  position: absolute;
+  pointer-events: none;
+  opacity: var(--leaf-edge-opacity, 1);
+  transition: opacity 380ms var(--gl-ease-dive);
+}
+
+/* All 4 bevel edges extrude strictly from z = 0 straight down to z = -12px and meet flush at every corner */
+.gl-slab-thickness-north {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  background: linear-gradient(
+    180deg,
+    rgba(32, 40, 54, 0.95) 0%,
+    rgba(14, 19, 29, 0.98) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(8, 11, 18, 0.96);
+}
+
+.gl-slab-thickness-south {
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  background: linear-gradient(
+    180deg,
+    rgba(30, 38, 52, 0.96) 0%,
+    rgba(13, 18, 28, 0.98) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(8, 11, 18, 0.96);
+}
+
+.gl-slab-thickness-west {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background: linear-gradient(
+    90deg,
+    rgba(34, 42, 56, 0.96) 0%,
+    rgba(15, 20, 31, 0.98) 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-right: 1px solid rgba(8, 11, 18, 0.96);
+}
+
+.gl-slab-thickness-east {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 12px;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background: linear-gradient(
+    90deg,
+    rgba(28, 36, 50, 0.96) 0%,
+    rgba(12, 16, 26, 0.98) 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(8, 11, 18, 0.96);
+}
+
+/* 8-Room Ring Center Courtyard: Minimalist Glass & Marble Greek Sculpture Pedestal */
+.gl-courtyard {
+  position: absolute;
+  transform-style: preserve-3d;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.gl-courtyard-medallion {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 64%,
+    transparent 74%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transform: translateZ(1.5px);
+  opacity: var(--leaf-detail-opacity, 1);
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gl-plinth {
+  position: relative;
+  width: 28%;
+  height: 28%;
+  transform-style: preserve-3d;
+  transform: translateZ(2px);
+}
+
+.gl-plinth-face {
+  position: absolute;
+  pointer-events: none;
+  opacity: var(--leaf-detail-opacity, 1);
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(
+    180deg,
+    rgba(241, 245, 249, 0.56) 0%,
+    rgba(203, 213, 225, 0.34) 55%,
+    rgba(148, 163, 184, 0.24) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.gl-plinth-north,
+.gl-plinth-south {
+  left: 0;
+  width: 100%;
+  height: 24px;
+  transform-origin: bottom center;
+  transform: rotateX(-90deg);
+}
+
+.gl-plinth-north {
+  top: -24px;
+}
+
+.gl-plinth-south {
+  bottom: 0;
+}
+
+.gl-plinth-west,
+.gl-plinth-east {
+  top: 0;
+  height: 100%;
+  width: 24px;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+}
+
+.gl-plinth-west {
+  left: 0;
+}
+
+.gl-plinth-east {
+  left: 100%;
+}
+
+.gl-plinth-cap {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(24px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(203, 213, 225, 0.38));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  opacity: var(--leaf-detail-opacity, 1);
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gl-sculpture-bust {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 46px;
+  margin-left: -17px;
+  margin-top: -46px;
+  transform-origin: bottom center;
+  transform: translateZ(24px) rotateZ(45deg) rotateX(-90deg);
+  display: grid;
+  place-items: center;
+  opacity: var(--leaf-detail-opacity, 1);
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Recessed Connecting Corridors */
+.gl-corridor {
+  position: absolute;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.055),
+    rgba(255, 255, 255, 0.015)
+  );
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  pointer-events: none;
+  transform: translateZ(1px);
+  opacity: var(--leaf-plate-opacity, 1);
+  transition: opacity 420ms var(--gl-ease-dive);
+}
+
+/* ==========================================================================
+   ROOMS & EXTRUDED 3D GLASS WALLS WITH DOORWAY CUTOUTS
+   ========================================================================== */
+
+.gl-floor-slab:not(.is-active),
+.gl-floor-slab:not(.is-active) * {
+  pointer-events: none !important;
+}
+
+.gl-room {
+  position: absolute;
+  transform-style: preserve-3d;
+  --wall-scale: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.gl-room.is-hovered {
+  --wall-scale: 1.24;
+}
+
+.gl-room-floor {
+  position: absolute;
+  inset: 0;
+  padding: 14px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  /* Normalized, balanced dark resting floor across every room so no room steals focus before hover */
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--room-glow-a) 8%, rgba(9, 13, 22, 0.86)) 0%,
+      rgba(7, 10, 18, 0.92) 85%
+    );
+  color: rgba(248, 250, 252, 0.92);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(2px);
+  opacity: var(--leaf-floor-opacity, 1);
+  transition: opacity 420ms var(--gl-ease-dive), background 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+  outline: none;
+}
+
+.gl-room.is-hovered .gl-room-floor,
+.gl-room-floor:focus-visible {
+  border-color: color-mix(in srgb, var(--room-rim) 78%, white);
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--room-glow-a) 36%, rgba(12, 18, 30, 0.6)) 0%,
+      rgba(7, 10, 18, 0.74) 85%
+    );
+  box-shadow:
+    inset 0 0 26px color-mix(in srgb, var(--room-glow-a) 42%, transparent),
+    0 0 24px -4px color-mix(in srgb, var(--room-glow-a) 48%, transparent);
+}
+
+.gl-room-floor-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 12px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--room-glow-a) 48%, transparent),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.gl-room.is-hovered .gl-room-floor-glow {
+  opacity: 0.7;
+}
+
+.gl-room-etch {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 72%;
+  /* Optical isometric center: nudged away from the two front extruded walls (+X, -Y) */
+  transform: translate3d(14%, -14%, 2px);
+  transition: transform 320ms var(--gl-ease-dive), opacity 260ms ease;
+}
+
+.gl-room.is-hovered .gl-room-etch {
+  transform: translate3d(14%, -14%, 4px);
+}
+
+.gl-room-name {
+  font-family: var(--gl-serif);
+  font-size: clamp(0.64rem, 0.94vw, 0.8rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 1.28;
+  color: rgba(255, 255, 255, 0.64);
+  text-shadow: none;
+  transition: color 240ms ease;
+}
+
+.gl-room.is-hovered .gl-room-name,
+.gl-room-floor:focus-visible .gl-room-name {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Framed displays mounted vertically ON solid wall zones (never overlapping doorway cutouts) */
+.gl-wall-displays {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 6px 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gl-floor-slab.is-active .gl-wall-displays {
+  opacity: 1;
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gl-wall-displays-horizontal {
+  top: 0;
+  bottom: 0;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.gl-wall-displays-vertical {
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 6px;
+}
+
+/* Subtle architectural lintel & jamb edge highlight framing the doorway opening */
+.gl-door-architrave {
+  position: absolute;
+  pointer-events: none;
+}
+
+.gl-door-architrave-h {
+  top: 30%;
+  bottom: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.34);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.gl-door-architrave-v {
+  left: 0;
+  right: 30%;
+  border-right: 1px solid rgba(255, 255, 255, 0.34);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.gl-wall-frame {
+  position: relative;
+  display: block;
+  width: clamp(22px, 3vw, 34px);
+  height: clamp(16px, 2.2vw, 24px);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #04060a;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.85),
+    0 0 8px color-mix(in srgb, var(--room-glow-a) 28%, transparent);
+  opacity: 0.72;
+  transition: opacity 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.gl-wall-frame-east {
+  /* East wall's CSS right edge points UP (+Z), so rotate 90deg clockwise to hang upright */
+  width: clamp(16px, 2.2vw, 24px);
+  height: clamp(22px, 3vw, 34px);
+}
+
+.gl-wall-frame-east img {
+  transform: rotate(90deg) scale(1.42);
+}
+
+.gl-wall-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gl-room.is-hovered .gl-wall-frame,
+.gl-room-floor:focus-visible ~ .gl-walls-shell .gl-wall-frame {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--room-rim) 72%, white);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.92),
+    0 0 14px color-mix(in srgb, var(--room-glow-a) 75%, transparent);
+}
+
+.gl-blueprint-view.is-dense-floor .gl-room-name {
+  font-size: clamp(0.58rem, 0.85vw, 0.74rem);
+}
+
+.gl-blueprint-view.is-dense-floor .gl-room-count {
+  font-size: 0.56rem;
+}
+
+/* Doorway Ambient Light Leaks (subtle uniform rest state, bright bloom on hover) */
+.gl-door-leak {
+  position: absolute;
+  pointer-events: none;
+  transform: translateZ(3px);
+  opacity: calc(0.14 * var(--leaf-detail-opacity, 1));
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.gl-room.is-hovered .gl-door-leak {
+  opacity: calc(0.92 * var(--leaf-detail-opacity, 1));
+}
+
+.gl-door-leak-north {
+  top: -12px;
+  height: 22px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--room-glow-a) 85%, white) 0%,
+    color-mix(in srgb, var(--room-glow-a) 35%, transparent) 45%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+.gl-door-leak-south {
+  bottom: -12px;
+  height: 22px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--room-glow-a) 85%, white) 0%,
+    color-mix(in srgb, var(--room-glow-a) 35%, transparent) 45%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+.gl-door-leak-east {
+  right: -12px;
+  width: 22px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--room-glow-a) 85%, white) 0%,
+    color-mix(in srgb, var(--room-glow-a) 35%, transparent) 45%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+.gl-door-leak-west {
+  left: -12px;
+  width: 22px;
+  background: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--room-glow-a) 85%, white) 0%,
+    color-mix(in srgb, var(--room-glow-a) 35%, transparent) 45%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+/* Extruded 3D High-Contrast Smoked & Tinted Glass Walls
+   Permanently mounted at full 3D geometry; fade individual 2D wall faces only (never preserve-3d parent). */
+.gl-walls-shell {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.gl-wall {
+  position: absolute;
+  pointer-events: none;
+  backface-visibility: visible;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background 280ms ease;
+}
+
+.gl-floor-slab.is-active .gl-wall {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    box-shadow 280ms ease,
+    background 280ms ease;
+}
+
+/* North & South extruded walls (0..100% continuous span; top CSS edge = unbroken 3D top rim at +Z) */
+.gl-wall-north,
+.gl-wall-south {
+  left: 0;
+  width: 100%;
+  height: var(--wall-h, 54px);
+  transform-origin: bottom center;
+  transform: rotateX(-90deg) scaleY(var(--wall-scale, 1));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--room-glow-a) 34%, rgba(15, 23, 42, 0.62)) 0%,
+    color-mix(in srgb, var(--room-glow-a) 22%, rgba(15, 23, 42, 0.44)) 46%,
+    color-mix(in srgb, var(--room-glow-a) 36%, rgba(10, 15, 28, 0.72)) 100%
+  );
+  border-top: 1.5px solid color-mix(in srgb, var(--room-glow-a) 72%, #0f172a);
+  border-left: 1px solid rgba(15, 23, 42, 0.48);
+  border-right: 1px solid rgba(15, 23, 42, 0.42);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    inset 0 -10px 16px color-mix(in srgb, var(--room-glow-a) 28%, rgba(15, 23, 42, 0.3));
+}
+
+.gl-wall-north {
+  top: calc(var(--wall-h, 54px) * -1);
+}
+
+.gl-wall-south {
+  bottom: 0;
+}
+
+/* West & East extruded walls (0..100% continuous span; right CSS edge = unbroken 3D top rim at +Z) */
+.gl-wall-west,
+.gl-wall-east {
+  top: 0;
+  height: 100%;
+  width: var(--wall-h, 54px);
+  transform-origin: left center;
+  transform: rotateY(-90deg) scaleX(var(--wall-scale, 1));
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--room-glow-a) 30%, rgba(15, 23, 42, 0.58)) 0%,
+    color-mix(in srgb, var(--room-glow-a) 20%, rgba(15, 23, 42, 0.4)) 46%,
+    color-mix(in srgb, var(--room-glow-a) 32%, rgba(10, 15, 28, 0.68)) 100%
+  );
+  border-right: 1.5px solid color-mix(in srgb, var(--room-glow-a) 72%, #0f172a);
+  border-top: 1px solid rgba(15, 23, 42, 0.46);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.42);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset -1px 0 0 rgba(255, 255, 255, 0.62),
+    inset 10px 0 16px color-mix(in srgb, var(--room-glow-a) 26%, rgba(15, 23, 42, 0.28));
+}
+
+.gl-wall-west {
+  left: 0;
+}
+
+.gl-wall-east {
+  left: 100%;
+}
+
+/* Elevated High-Contrast Fresnel Rim Lighting on Room Hover */
+.gl-room.is-hovered .gl-wall-north,
+.gl-room.is-hovered .gl-wall-south {
+  transition-duration: 320ms;
+  border-top-color: color-mix(in srgb, var(--room-glow-a) 90%, #0f172a);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--room-glow-a) 52%, rgba(15, 23, 42, 0.64)) 0%,
+    color-mix(in srgb, var(--room-glow-a) 34%, rgba(15, 23, 42, 0.46)) 45%,
+    color-mix(in srgb, var(--room-glow-a) 48%, rgba(10, 15, 28, 0.72)) 100%
+  );
+  box-shadow:
+    0 -3px 16px color-mix(in srgb, var(--room-glow-a) 68%, transparent),
+    inset 0 2px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -10px 20px color-mix(in srgb, var(--room-glow-a) 42%, transparent);
+}
+
+.gl-room.is-hovered .gl-wall-west,
+.gl-room.is-hovered .gl-wall-east {
+  transition-duration: 320ms;
+  border-right-color: color-mix(in srgb, var(--room-glow-a) 90%, #0f172a);
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--room-glow-a) 48%, rgba(15, 23, 42, 0.6)) 0%,
+    color-mix(in srgb, var(--room-glow-a) 30%, rgba(15, 23, 42, 0.42)) 45%,
+    color-mix(in srgb, var(--room-glow-a) 44%, rgba(10, 15, 28, 0.68)) 100%
+  );
+  box-shadow:
+    3px 0 16px color-mix(in srgb, var(--room-glow-a) 64%, transparent),
+    inset -2px 0 0 rgba(255, 255, 255, 0.78),
+    inset 10px 0 20px color-mix(in srgb, var(--room-glow-a) 38%, transparent);
+}
+
+/* ==========================================================================
+   VIEW 2: INTERIOR GALLERY WALL (ZERO-INERTIA SNAP + BODY PIVOT-TURN LOOP)
+   ========================================================================== */
+
+.gl-interior-view {
+  position: relative;
+  height: clamp(540px, calc(100dvh - 180px), 710px);
+  width: min(var(--max-width, 1280px), calc(100% - clamp(1rem, 4vw, 3rem)));
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 20px 44px -26px rgba(15, 23, 42, 0.34);
+  color: rgba(245, 248, 255, 0.94);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  padding: 0.8rem clamp(1rem, 2.6vw, 2rem) 0.9rem;
+  background: color-mix(in srgb, var(--room-base, #080b12) 82%, #07090e);
+  z-index: 4;
+  transition: opacity 420ms var(--gl-ease-dive), transform 520ms var(--gl-ease-dive);
+}
+
+.gl-interior-view.gl-phase-diving {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.gl-interior-view.gl-phase-interior {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gl-interior-view.gl-phase-ascending {
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+/* Room Atmosphere: Single clean dark architectural surface; artwork is the sole bright focus */
+.gl-room-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.gl-room-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.11;
+}
+
+.gl-room-orb-a {
+  width: 520px;
+  height: 520px;
+  bottom: -180px;
+  left: 12%;
+  background: radial-gradient(circle, var(--room-glow-a) 0%, transparent 72%);
+}
+
+.gl-room-orb-b {
+  width: 480px;
+  height: 480px;
+  bottom: -200px;
+  right: 12%;
+  background: radial-gradient(circle, var(--room-glow-b) 0%, transparent 72%);
+  opacity: 0.09;
+}
+
+.gl-room-ceiling-rail {
+  display: none;
+}
+
+.gl-room-spotlight {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(68vw, 760px);
+  height: 68%;
+  background: radial-gradient(
+    ellipse 55% 58% at 50% 42%,
+    rgba(255, 255, 255, 0.035) 0%,
+    transparent 74%
+  );
+}
+
+/* Single unified wall plane (no nested inner card border box) */
+.gl-room-exhibition-wall {
+  position: absolute;
+  inset: 0;
+  background: var(--gl-grain);
+  transform: translate3d(calc(var(--wall-parallax, 0px) * 0.35), 0, 0);
+  transition: transform 340ms var(--gl-ease-snap);
+}
+
+/* Subtle architectural baseboard separating exhibition wall from floor plane */
+.gl-room-baseboard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+/* Quiet receding dark floor plane giving standing gallery depth */
+.gl-room-floor-plane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Subtle atmospheric edge vignette that shifts on corner pivots (zero nested box borders) */
+.gl-wall-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.36), transparent);
+  transform: translate3d(var(--wall-parallax, 0px), 0, 0);
+  transition: transform 340ms var(--gl-ease-snap);
+  will-change: transform;
+}
+
+.gl-wall-edge-left {
+  left: 0;
+}
+
+.gl-wall-edge-right {
+  right: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.36), transparent);
+}
+
+/* Minimal Borderless Typographic Top Chrome (Back + Counter only) */
+.gl-interior-bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.gl-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.48rem 0.65rem;
+  margin-left: -0.65rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(240, 244, 252, 0.76);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 180ms ease, transform 180ms var(--gl-ease-snap), opacity 180ms ease;
+}
+
+.gl-back-btn:hover:not(:disabled) {
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.gl-back-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.gl-room-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.25rem;
+}
+
+.gl-counter-value {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(235, 240, 250, 0.72);
+}
+
+.gl-pivot-note {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: rgba(220, 228, 242, 0.58);
+}
+
+/* Gallery Wall Stage & Borderless Proximity Auto-Hide Arrows */
+.gl-gallery-stage {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.gl-edge-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(72px, 14%, 150px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+}
+
+.gl-edge-zone-prev {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: clamp(0.1rem, 1vw, 0.65rem);
+}
+
+.gl-edge-zone-next {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: clamp(0.1rem, 1vw, 0.65rem);
+}
+
+.gl-nav-arrow {
+  width: 48px;
+  height: 56px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  transition: opacity 220ms ease, color 180ms ease, transform 200ms var(--gl-ease-snap);
+}
+
+.gl-edge-zone:hover .gl-nav-arrow:not(:disabled),
+.gl-nav-arrow:focus-visible {
+  opacity: 1;
+}
+
+.gl-nav-arrow:hover:not(:disabled) {
+  color: rgba(255, 255, 255, 0.9);
+  transform: scale(1.06);
+}
+
+.gl-nav-arrow:disabled {
+  opacity: 0;
+  cursor: default;
+}
+
+/* 3D Perspective Wall Camera */
+.gl-wall-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  perspective: 1280px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.gl-wall-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg) translateZ(0px);
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+/* Body Pivot-Turn Loop (90-180 deg rotational POV shift around room corner) */
+.gl-wall-camera.is-pivot-out-next {
+  transform: rotateY(-68deg) translate3d(-14%, 0, -140px);
+  opacity: 0;
+  transition: transform 300ms cubic-bezier(0.32, 0, 0.67, 0), opacity 250ms ease;
+}
+
+.gl-wall-camera.is-pivot-in-prep-next {
+  transform: rotateY(68deg) translate3d(14%, 0, -140px);
+  opacity: 0;
+  transition: none;
+}
+
+.gl-wall-camera.is-pivot-in-next {
+  transform: rotateY(0deg) translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 360ms var(--gl-ease-dive), opacity 290ms ease;
+}
+
+.gl-wall-camera.is-pivot-out-prev {
+  transform: rotateY(68deg) translate3d(14%, 0, -140px);
+  opacity: 0;
+  transition: transform 300ms cubic-bezier(0.32, 0, 0.67, 0), opacity 250ms ease;
+}
+
+.gl-wall-camera.is-pivot-in-prep-prev {
+  transform: rotateY(-68deg) translate3d(-14%, 0, -140px);
+  opacity: 0;
+  transition: none;
+}
+
+.gl-wall-camera.is-pivot-in-prev {
+  transform: rotateY(0deg) translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 360ms var(--gl-ease-dive), opacity 290ms ease;
+}
+
+/* Discrete Zero-Inertia Single-Frame Snap Slots */
+.gl-frame-slot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+  will-change: transform, opacity;
+}
+
+.gl-frame-slot.is-settled {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.gl-frame-slot.gl-snap-out-next {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.gl-frame-slot.gl-snap-out-next.is-running {
+  transform: translate3d(-96%, 0, 0);
+  opacity: 0;
+  transition: transform 410ms var(--gl-ease-snap), opacity 320ms ease;
+}
+
+.gl-frame-slot.gl-snap-in-next {
+  transform: translate3d(96%, 0, 0);
+  opacity: 0.15;
+}
+
+.gl-frame-slot.gl-snap-in-next.is-running {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 410ms var(--gl-ease-snap), opacity 320ms ease;
+}
+
+.gl-frame-slot.gl-snap-out-prev {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.gl-frame-slot.gl-snap-out-prev.is-running {
+  transform: translate3d(96%, 0, 0);
+  opacity: 0;
+  transition: transform 410ms var(--gl-ease-snap), opacity 320ms ease;
+}
+
+.gl-frame-slot.gl-snap-in-prev {
+  transform: translate3d(-96%, 0, 0);
+  opacity: 0.15;
+}
+
+.gl-frame-slot.gl-snap-in-prev.is-running {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 410ms var(--gl-ease-snap), opacity 320ms ease;
+}
+
+/* Crisp Un-Blurred Artwork — Original Natural Shape, Rounded Corners Only (No Borders/Cropping) */
+.gl-artwork-frame {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+  max-height: min(46vh, 430px);
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow:
+    0 24px 52px -14px rgba(0, 0, 0, 0.85),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65);
+  user-select: none;
+}
+
+.gl-artwork-frame.is-splitting {
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.gl-artwork-img {
+  width: auto;
+  height: auto;
+  max-width: min(74vw, 840px);
+  max-height: min(46vh, 430px);
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+  /* Artwork stays 100% crisp and un-blurred in its natural shape */
+  filter: none;
+}
+
+/* Before / After Split Comparison Overlay */
+.gl-compare-before-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #05070c;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gl-compare-before-layer .gl-artwork-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.gl-compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.85)
+  );
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+.gl-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(12, 16, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72);
+}
+
+/* Split-view labels stay auto-hidden until actively dragging the split handle so the photo stays unobstructed */
+.gl-compare-tag {
+  position: absolute;
+  top: 12px;
+  padding: 0.2rem 0.48rem;
+  border-radius: 5px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(6, 9, 16, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.gl-artwork-frame.is-dragging .gl-compare-tag {
+  opacity: 0.88;
+  transform: translateY(0);
+}
+
+.gl-artwork-frame:not(.is-splitting) .gl-compare-tag {
+  opacity: 0.72;
+  transform: translateY(0);
+}
+
+.gl-compare-tag-left {
+  left: 12px;
+}
+
+.gl-compare-tag-right {
+  right: 12px;
+}
+
+.gl-compare-range-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gl-compare-range-sr:focus-visible {
+  width: auto;
+  height: auto;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   SLIM FROSTED GLASS MUSEUM PLACARD (FRESNEL + SNELL EDGE BEVEL + GRAIN)
+   ========================================================================== */
+
+.gl-placard-wrap {
+  position: relative;
+  z-index: 5;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gl-placard {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.4rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    var(--gl-grain),
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(14, 18, 28, 0.58) 55%,
+      rgba(8, 10, 16, 0.68) 100%
+    );
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.78);
+}
+
+/* Subtle Snell's Law edge refraction rim accent (localized, zero text blur) */
+.gl-placard-bevel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      transparent 38%,
+      rgba(255, 255, 255, 0.05) 100%
+    )
+    border-box;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  filter: url(#gl-refract-bevel);
+}
+
+.gl-placard-main {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.gl-placard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.42rem;
+}
+
+.gl-placard-title {
+  font-family: var(--gl-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.gl-placard-cat-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  white-space: nowrap;
+}
+
+.gl-placard-sep {
+  color: rgba(215, 224, 240, 0.34);
+  font-size: 0.82rem;
+}
+
+.gl-placard-cat {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(215, 224, 240, 0.56);
+}
+
+.gl-placard-note {
+  margin-top: 0.32rem;
+  font-family: var(--gl-serif);
+  font-size: 0.8rem;
+  line-height: 1.56;
+  color: rgba(220, 228, 244, 0.74);
+}
+
+.gl-placard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Single deduplicated segmented toggle for Final | Split | Original */
+.gl-compare-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.gl-seg-btn {
+  padding: 0.34rem 0.66rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(220, 228, 242, 0.66);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.gl-seg-btn:hover:not(.is-active):not(:disabled) {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.gl-seg-btn.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.gl-seg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.gl-credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: rgba(210, 222, 242, 0.62);
+  padding: 0.2rem 0.15rem;
+  border: none;
+  background: transparent;
+  transition: color 180ms ease;
+}
+
+.gl-credit-link:hover {
+  color: #ffffff;
+}
+
+/* Progress dots & mobile controls */
+.gl-room-progress-bar {
+  display: flex;
+  justify-content: center;
+}
+
+.gl-mobile-step-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gl-mobile-step-btn {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid var(--gl-rim-dim);
+  border-bottom: 1px solid var(--gl-rim-dim);
+}
+
+.gl-mobile-step-btn:disabled {
+  opacity: 0.35;
+}
+
+.gl-progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gl-progress-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 260ms var(--gl-ease-snap), background 260ms ease;
+}
+
+.gl-progress-dot.is-active {
+  width: 24px;
+  background: color-mix(in srgb, var(--room-rim) 72%, white);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--room-glow-a) 75%, transparent);
+}
+
+.gl-progress-track {
+  width: min(220px, 46vw);
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.gl-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--room-rim) 78%, white);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--room-glow-a) 75%, transparent);
+  transition: width 320ms var(--gl-ease-snap);
+}
+
+/* Focus visibility inside dark Glass Louvre */
+.gl-root button:focus-visible,
+.gl-root a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gl-floor-accent, #7dd3fc) 85%, white);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE TABLET & MOBILE
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .gl-iso-camera {
+    --slab-size: clamp(270px, 56vw, 420px);
+  }
+}
+
+@media (max-width: 720px) {
+  .gl-blueprint-header {
+    gap: 0.65rem;
+  }
+
+  .gl-vertical-rail {
+    right: 0;
+    padding: 0.28rem 0.18rem;
+  }
+
+  .gl-iso-stage {
+    min-height: 295px;
+    padding: 0.25rem 2.2rem 0.75rem 0;
+  }
+
+  .gl-iso-camera {
+    --slab-size: min(64vw, 270px);
+  }
+
+  .gl-room-floor {
+    padding: 6px 7px;
+  }
+
+  .gl-room-name {
+    font-size: 0.62rem;
+    line-height: 1.12;
+  }
+
+  .gl-focus-band {
+    width: 92%;
+  }
+
+  .gl-room-count,
+  .gl-wall-displays {
+    display: none;
+  }
+
+  .gl-interior-view {
+    height: auto;
+    min-height: calc(100dvh - 150px);
+    width: calc(100% - 1rem);
+    border-radius: 14px;
+    padding: 0.75rem 0.85rem 0.9rem;
+  }
+
+  .gl-gallery-stage {
+    grid-template-columns: 1fr;
+    min-height: 260px;
+  }
+
+  .gl-edge-zone,
+  .gl-nav-arrow {
+    display: none;
+  }
+
+  .gl-mobile-step-btn {
+    display: inline-flex;
+  }
+
+  .gl-wall-viewport {
+    min-height: 260px;
+  }
+
+  .gl-artwork-frame {
+    max-height: 44vh;
+  }
+
+  .gl-artwork-img {
+    max-width: 86vw;
+    max-height: 44vh;
+  }
+
+  .gl-interior-bar {
+    gap: 0.5rem;
+  }
+
+  .gl-pivot-note {
+    display: none;
+  }
+
+  .gl-placard {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .gl-wall-edge {
+    width: 24px;
+  }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION FALLBACK (Clean Crossfades)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-blueprint-view.gl-phase-diving .gl-iso-camera {
+    transform: rotateX(55deg) rotateZ(-45deg);
+  }
+
+  .gl-iso-camera,
+  .gl-floor-slab,
+  .gl-wall,
+  .gl-room-etch,
+  .gl-room-thumbs,
+  .gl-interior-view,
+  .gl-wall-edge,
+  .gl-wall-camera {
+    transition-duration: 180ms !important;
+  }
+
+  .gl-frame-slot.gl-snap-out-next.is-running,
+  .gl-frame-slot.gl-snap-out-prev.is-running {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .gl-frame-slot.gl-snap-in-next,
+  .gl-frame-slot.gl-snap-in-prev {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  .gl-frame-slot.gl-snap-in-next.is-running,
+  .gl-frame-slot.gl-snap-in-prev.is-running {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    transition: opacity 180ms ease;
+  }
+}

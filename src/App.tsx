@@ -1,11 +1,9 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import SiteLayout from "./components/layout/SiteLayout";
 import {
-  PhotoEditingBody,
   UxUiBody,
   WebDevBody,
   customPages,
-  photoEditingPage,
   uxUiPage,
   webDevPage,
 } from "./content";
@@ -14,6 +12,7 @@ import CustomPageView from "./pages/CustomPage";
 import DisciplinePage from "./pages/DisciplinePage";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import PhotoGallery from "./pages/PhotoGallery";
 import Practice from "./pages/Practice";
 import ProjectDetail from "./pages/ProjectDetail";
 
@@ -30,16 +29,8 @@ export default function App() {
           path="ux-ui"
           element={<DisciplinePage data={uxUiPage} Body={UxUiBody} path="/ux-ui" />}
         />
-        <Route
-          path="photo-editing"
-          element={
-            <DisciplinePage
-              data={photoEditingPage}
-              Body={PhotoEditingBody}
-              path="/photo-editing"
-            />
-          }
-        />
+        <Route path="photo-editing" element={<PhotoGallery path="/photo-editing" />} />
+        <Route path="gallery" element={<PhotoGallery path="/gallery" />} />
         <Route path="practice" element={<Practice />} />
         <Route path="contact" element={<Contact />} />
         <Route path="projects/:slug" element={<ProjectDetail />} />

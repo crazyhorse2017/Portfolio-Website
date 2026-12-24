@@ -564,13 +564,116 @@ content:
         label: SEO description
         type: text
       - name: heading
-        label: Page heading
+        label: Page heading (Cooper Black)
         type: string
-      - name: intro
-        label: Introduction
-        type: text
+        default: Photo Gallery
+      - name: adobeFontsKitId
+        label: "Adobe Fonts Web Project ID (optional, for Cooper Black via use.typekit.net)"
+        type: string
+      - name: floors
+        label: "Gallery floors (add or reorder floors — blueprint auto-updates)"
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Floor title
+            type: string
+            required: true
+          - name: subtitle
+            label: Floor subtitle
+            type: string
+          - name: accent
+            label: Floor accent color
+            type: select
+            default: sky
+            options:
+              values:
+                - sky
+                - teal
+                - ember
+                - amber
+                - violet
+                - rose
+                - olive
+                - slate
+          - name: rooms
+            label: "Rooms on this floor (1–9 rooms — blueprint layout auto-adapts)"
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Room title
+                type: string
+                required: true
+              - name: subtitle
+                label: Room subtitle
+                type: string
+              - name: mood
+                label: Room lighting palette
+                type: select
+                default: cyan
+                options:
+                  values:
+                    - cyan
+                    - olive
+                    - amber
+                    - gold
+                    - teal-violet
+                    - cobalt
+                    - neon
+                    - ember
+                    - crimson
+                    - slate
+              - name: displays
+                label: "Displays in this room (up to 2 photos each: Original + Final Edit)"
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Display title
+                    type: string
+                    required: true
+                  - name: category
+                    label: Category tag
+                    type: string
+                  - name: aspect
+                    label: Frame aspect ratio
+                    type: select
+                    default: landscape
+                    options:
+                      values:
+                        - landscape
+                        - portrait
+                        - square
+                  - name: finalImage
+                    label: "Final edit photo (main display)"
+                    type: image
+                  - name: finalLabel
+                    label: "Final edit badge label (default: Final Edit)"
+                    type: string
+                  - name: originalImage
+                    label: "Original photo (optional — enables Before / After slider)"
+                    type: image
+                  - name: originalLabel
+                    label: "Original badge label (default: Original)"
+                    type: string
+                  - name: alt
+                    label: Image alt text
+                    type: string
+                  - name: craftNote
+                    label: Editing / craft note
+                    type: text
+                  - name: creditAuthor
+                    label: "Source / photographer name (optional)"
+                    type: string
+                  - name: creditSource
+                    label: "Source platform (e.g. Unsplash, optional)"
+                    type: string
+                  - name: creditUrl
+                    label: "Source attribution URL (optional)"
+                    type: string
       - name: highlights
-        label: Focus areas
+        label: "Focus sections (shown below gallery divider at 2/3 width, alternating left & right edges)"
         type: object
         list: true
         fields:

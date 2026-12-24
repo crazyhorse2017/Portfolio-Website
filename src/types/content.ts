@@ -200,13 +200,56 @@ export type DisciplineHighlight = {
   detail: string;
 };
 
+export type CmsGalleryMood =
+  | "cyan"
+  | "olive"
+  | "amber"
+  | "gold"
+  | "teal-violet"
+  | "cobalt"
+  | "neon"
+  | "ember"
+  | "crimson"
+  | "slate";
+
+export type CmsGalleryDisplay = {
+  title: string;
+  category?: string;
+  aspect?: "landscape" | "portrait" | "square";
+  finalImage?: string;
+  finalLabel?: string;
+  originalImage?: string;
+  originalLabel?: string;
+  alt?: string;
+  craftNote?: string;
+  creditAuthor?: string;
+  creditSource?: string;
+  creditUrl?: string;
+};
+
+export type CmsGalleryRoom = {
+  title: string;
+  subtitle?: string;
+  mood?: CmsGalleryMood;
+  displays?: CmsGalleryDisplay[];
+};
+
+export type CmsGalleryFloor = {
+  name: string;
+  subtitle?: string;
+  accent?: string;
+  rooms?: CmsGalleryRoom[];
+};
+
 export type DisciplinePageData = {
   seoTitle: string;
   seoDescription: string;
   heading: string;
-  intro: string;
+  intro?: string;
+  adobeFontsKitId?: string;
   showFeaturedProjects?: boolean;
   highlights: DisciplineHighlight[];
+  floors?: CmsGalleryFloor[];
   sections?: PageSection[];
 };
 

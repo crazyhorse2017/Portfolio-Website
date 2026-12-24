@@ -1,8 +1,8 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { navigation, settings } from "../../content";
+import { NavLink, useLocation } from "react-router-dom";
+import { navigation } from "../../content";
 import LiquidGlassNav from "./LiquidGlassNav";
 
 export default function Header() {
@@ -61,18 +61,6 @@ export default function Header() {
     <>
       <header className="site-header">
         <div className="shell header-inner">
-          <Link
-            className="brand"
-            to="/"
-            aria-label={`${navigation.brandName || settings.siteName}, home`}
-            onClick={() => setMenuOpen(false)}
-          >
-            {navigation.showLogo !== false && settings.logo && (
-              <img src={settings.logo} alt="" className="brand-mark" width={30} height={30} />
-            )}
-            <span className="brand-name">{navigation.brandName || settings.siteName}</span>
-          </Link>
-
           <button
             type="button"
             className="menu-toggle"

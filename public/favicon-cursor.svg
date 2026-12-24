@@ -22,8 +22,8 @@
   <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="url(#glassSheen)" />
   <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="none" stroke="url(#glassRim)" stroke-width="1.4" />
 
-  <!-- Minimal 145-degree angled cursor -->
-  <g transform="rotate(145 16 16)">
+  <!-- Minimal cursor angled toward upper-left corner (-35 degrees) -->
+  <g transform="rotate(-35 16 16)">
     <path
       d="M16 6.2L22.6 22.8L16 19.6L9.4 22.8Z"
       fill="#FFFFFF"
