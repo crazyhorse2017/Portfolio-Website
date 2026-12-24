@@ -642,19 +642,28 @@ export default function InteriorRoom({
               </div>
             )}
 
-            {activeArtwork.credit && (
-              <a
-                className="gl-credit-link"
-                href={activeArtwork.credit.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>
-                  {activeArtwork.credit.author} · {activeArtwork.credit.source}
+            {activeArtwork.credit &&
+              (activeArtwork.credit.url ? (
+                <a
+                  className="gl-credit-link"
+                  href={activeArtwork.credit.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>
+                    {activeArtwork.credit.source
+                      ? `${activeArtwork.credit.author} · ${activeArtwork.credit.source}`
+                      : activeArtwork.credit.author}
+                  </span>
+                  <ExternalLink size={11} strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="gl-credit-link">
+                  {activeArtwork.credit.source
+                    ? `${activeArtwork.credit.author} · ${activeArtwork.credit.source}`
+                    : activeArtwork.credit.author}
                 </span>
-                <ExternalLink size={11} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-            )}
+              ))}
           </div>
         </div>
 

@@ -33,7 +33,7 @@ export default function DisciplinePage({
               <Link
                 to={`/projects/${project.slug}`}
                 className="glass-bezel"
-                aria-label={`Read ${project.title} case study`}
+                aria-label={`View ${project.title}`}
               >
                 <img src={project.thumbnail.src} alt={project.thumbnail.alt} />
               </Link>
@@ -44,7 +44,7 @@ export default function DisciplinePage({
                 <p>{project.shortDescription}</p>
                 <div className="project-links">
                   <Link className="btn-modern" to={`/projects/${project.slug}`}>
-                    Read case study
+                    View project
                   </Link>
                   {project.liveUrl && (
                     <a

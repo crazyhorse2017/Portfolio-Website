@@ -32,8 +32,8 @@ export interface RoomPalette {
 
 export interface ArtworkCredit {
   author: string;
-  source: string;
-  url: string;
+  source?: string;
+  url?: string;
 }
 
 export interface GalleryArtwork {
@@ -656,14 +656,16 @@ function normalizeDisplay(
     });
   }
 
-  const credit: ArtworkCredit | undefined =
-    display.creditAuthor && display.creditUrl
-      ? {
-          author: display.creditAuthor.trim(),
-          source: display.creditSource?.trim() || "Source",
-          url: display.creditUrl.trim(),
-        }
-      : undefined;
+  const creditAuthor = display.creditAuthor?.trim() || "";
+  const creditSource = display.creditSource?.trim() || "";
+  const creditUrl = display.creditUrl?.trim() || "";
+  const credit: ArtworkCredit | undefined = creditAuthor
+    ? {
+        author: creditAuthor,
+        source: creditSource || (creditUrl ? "Source" : undefined),
+        url: creditUrl || undefined,
+      }
+    : undefined;
 
   return {
     id: `${slugify(roomCode)}-${slugify(display.title || "piece")}-${displayIndex + 1}`,
@@ -754,19 +756,19 @@ export function buildGalleryFloorsFromCms(
 const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
   {
     name: "Photo Manipulation & Composites",
-    subtitle: "Multi-plate composites, forced perspective, lighting matches, and key visuals.",
+    subtitle: "Multi-plate composites, perspective fixes, and matched lighting.",
     accent: "sky",
     rooms: [
       {
         title: "Surreal & Concept",
-        subtitle: "Forced perspective & scale illusions",
+        subtitle: "Forced perspective and scale tricks",
         mood: "cyan",
         displays: [
           {
             title: "Cardboard Box Mini Pool",
             aspect: "square",
             craftNote:
-              "Perspective-warped pool tile layers inside an open corrugated box in GIMP, painted water caustics onto the inner flaps, and matched midday shadow hardness.",
+              "Warped pool tiles into an open cardboard box in GIMP and painted water caustics onto the inner flaps. Matched the shadow hardness to the midday light.",
             creditAuthor: "Unsplash Stock Plates",
             creditSource: "Unsplash",
             creditUrl: "https://unsplash.com",
@@ -775,14 +777,14 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
       },
       {
         title: "Dark & Atmospheric",
-        subtitle: "Horror, fog & silhouette scenes",
+        subtitle: "Fog, low light, and silhouettes",
         mood: "olive",
         displays: [
           {
             title: "Abandoned Hallway Wendigo",
             aspect: "portrait",
             craftNote:
-              "Isolated the silhouette in GIMP, recessed it behind layered depth fog, and pushed bruised olive-green shadows with a cold backlight along the concrete doorframe.",
+              "Masked the silhouette in GIMP and set it behind layered depth fog. Pushed the shadows to dull olive-green with cold backlight along the concrete doorframe.",
             creditAuthor: "Unsplash Corridor Plate",
             creditSource: "Unsplash",
             creditUrl: "https://unsplash.com",
@@ -791,14 +793,14 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
       },
       {
         title: "Architectural Scenes",
-        subtitle: "Urban structures & lighting builds",
+        subtitle: "City spaces and lighting builds",
         mood: "amber",
         displays: [
           {
             title: "Omni Parking Garage",
             aspect: "landscape",
             craftNote:
-              "Cleaned concrete stanchions, added damp floor reflections with vertical motion blur, and balanced sodium-vapor ceiling lamps against cool deck shadows.",
+              "Clone-stamped blemishes off the concrete pillars and added blurred wet floor reflections. Balanced the warm ceiling lamps against cool deck shadows.",
             creditAuthor: "Unsplash Architecture Plate",
             creditSource: "Unsplash",
             creditUrl: "https://unsplash.com",
@@ -807,14 +809,14 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
       },
       {
         title: "Commercial & Key Art",
-        subtitle: "Automotive & product advertising",
+        subtitle: "Cars and ad layouts",
         mood: "gold",
         displays: [
           {
             title: "Yellow Mustang Ad",
             aspect: "landscape",
             craftNote:
-              "Retouched stray curb reflections off the body panels, added radial wheel spin and directional asphalt blur, and grounded the chassis with dual-layer contact shadows.",
+              "Cleaned curb reflections off the paint and added radial wheel spin with directional road blur. Grounded the car with two-layer contact shadows.",
             creditAuthor: "Unsplash Automotive Plate",
             creditSource: "Unsplash",
             creditUrl: "https://unsplash.com",

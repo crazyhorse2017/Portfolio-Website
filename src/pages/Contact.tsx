@@ -63,9 +63,9 @@ export default function Contact() {
     if (!values.name.trim()) nextErrors.name = "Add your name.";
     if (!values.email.trim()) nextErrors.email = "Add your email address.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-      nextErrors.email = "Enter an email address in the usual format.";
+      nextErrors.email = "Enter a valid email address.";
     }
-    if (!values.message.trim()) nextErrors.message = "Add a short note about the project.";
+    if (!values.message.trim()) nextErrors.message = "Write a message first.";
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
 
@@ -96,7 +96,7 @@ export default function Contact() {
     } catch {
       setSubmitStatus({
         kind: "error",
-        text: "Could not send right now. You can copy your draft or reach out via the icons above.",
+        text: "Couldn't send right now. Copy your message or use one of the links above.",
       });
     } finally {
       setSubmitting(false);
@@ -118,7 +118,7 @@ export default function Contact() {
       window.setTimeout(() => setToast(""), 3000);
     } catch {
       setCopyError(
-        "Clipboard access is unavailable here. You can still select and copy the text in the form.",
+        "Couldn't access the clipboard. Select and copy the text from the form instead.",
       );
     }
   }
@@ -198,7 +198,7 @@ export default function Contact() {
 
           {formMode === "tally-link" && (
             <div className="tally-link-card">
-              <h2>{tally.linkHeading || "Send a project brief"}</h2>
+              <h2>{tally.linkHeading || "Send a message"}</h2>
               {tally.linkDescription && <p>{tally.linkDescription}</p>}
               {tally.url ? (
                 <a className="btn-modern" href={tally.url} target="_blank" rel="noreferrer">
@@ -295,7 +295,7 @@ export default function Contact() {
 
       {showDraftModal && (
         <Modal
-          title={customForm.unconnectedTitle || "Direct email delivery isn't wired yet."}
+          title={customForm.unconnectedTitle || "Email sending isn't set up yet."}
           onClose={closeModal}
         >
           <p className="modal-copy">{customForm.unconnectedMessage}</p>

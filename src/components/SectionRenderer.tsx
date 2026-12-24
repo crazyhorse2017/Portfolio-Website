@@ -553,7 +553,7 @@ export default function SectionRenderer({
                   <button
                     type="button"
                     className="cms-single-image-trigger"
-                    aria-label={`Inspect image: ${section.imageAlt || section.caption || "Image"}`}
+                    aria-label={`Open full-size image: ${section.imageAlt || section.caption || "Image"}`}
                     onClick={() => {
                       setLightboxImages([
                         {
@@ -571,7 +571,7 @@ export default function SectionRenderer({
                       loading="lazy"
                     />
                     <span className="zoom-hint" aria-hidden="true">
-                      <Maximize2 size={14} /> Inspect
+                      <Maximize2 size={14} /> Zoom
                     </span>
                   </button>
                 ) : (
@@ -806,7 +806,7 @@ export default function SectionRenderer({
                         >
                           <img src={img.src} alt={img.alt || ""} loading="lazy" />
                           <span className="zoom-hint" aria-hidden="true">
-                            <Maximize2 size={14} /> Inspect
+                            <Maximize2 size={14} /> Zoom
                           </span>
                         </button>
                         {img.caption && <figcaption>{img.caption}</figcaption>}

@@ -136,7 +136,7 @@ export default function PhotoGallery({ path = "/photo-editing" }: { path?: strin
         title={photoEditingPage.seoTitle || "Photo Gallery — Alex Rann"}
         description={
           photoEditingPage.seoDescription ||
-          "Interactive architectural glass gallery showcasing photo manipulation, night street retouching, and live fire and aerial composites by Alex Rann."
+          "Photo edits, composites, and before/after retouching by Alex Rann."
         }
         path={path}
       />

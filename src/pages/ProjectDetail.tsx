@@ -145,7 +145,7 @@ export default function ProjectDetail() {
           >
             <img src={project.thumbnail.src} alt={project.thumbnail.alt} />
             <span className="zoom-hint" aria-hidden="true">
-              <Maximize2 size={14} /> Inspect
+              <Maximize2 size={14} /> Zoom
             </span>
           </button>
           {project.thumbnail.caption && <figcaption>{project.thumbnail.caption}</figcaption>}
@@ -155,13 +155,13 @@ export default function ProjectDetail() {
           <section className="detail-narrative" aria-label="Problem and execution">
             {project.problem && (
               <div className="narrative-col">
-                <h2>The problem</h2>
+                <h2>Problem</h2>
                 <p>{project.problem}</p>
               </div>
             )}
             {project.execution && (
               <div className="narrative-col">
-                <h2>The execution</h2>
+                <h2>What I built</h2>
                 <p>{project.execution}</p>
               </div>
             )}
@@ -170,7 +170,7 @@ export default function ProjectDetail() {
 
         {allImages.length > 1 && (
           <section className="detail-gallery-section" aria-label={`${project.title} screens`}>
-            <h2 className="gallery-heading">Interface details</h2>
+            <h2 className="gallery-heading">Screenshots</h2>
             <div className="detail-gallery-grid">
               {allImages.slice(1).map((image, idx) => (
                 <figure key={image.src} className="gallery-plate">
@@ -182,7 +182,7 @@ export default function ProjectDetail() {
                   >
                     <img src={image.src} alt={image.alt} loading="lazy" />
                     <span className="zoom-hint" aria-hidden="true">
-                      <Maximize2 size={14} /> Inspect
+                      <Maximize2 size={14} /> Zoom
                     </span>
                   </button>
                   {image.caption && <figcaption>{image.caption}</figcaption>}
