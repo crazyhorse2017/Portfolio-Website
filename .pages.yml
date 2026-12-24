@@ -1035,7 +1035,7 @@ content:
                     type: string
                     required: true
                   - name: category
-                    label: Category tag
+                    label: Category tag (optional)
                     type: string
                   - name: aspect
                     label: Frame aspect ratio

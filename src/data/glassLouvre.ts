@@ -668,7 +668,7 @@ function normalizeDisplay(
   return {
     id: `${slugify(roomCode)}-${slugify(display.title || "piece")}-${displayIndex + 1}`,
     title: display.title?.trim() || `Display ${displayIndex + 1}`,
-    category: display.category?.trim() || "Photo Edit",
+    category: display.category?.trim() || "",
     aspect,
     src,
     beforeSrc,
@@ -713,7 +713,6 @@ export function buildGalleryFloorsFromCms(
               normalizeDisplay(
                 {
                   title: rawRoom.title || `Room ${code}`,
-                  category: "Collection",
                   aspect: "landscape",
                   craftNote: "Add displays to this room in Pages CMS.",
                 },
@@ -765,7 +764,6 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
         displays: [
           {
             title: "Cardboard Box Mini Pool",
-            category: "Surreal Composite",
             aspect: "square",
             craftNote:
               "Perspective-warped pool tile layers inside an open corrugated box in GIMP, painted water caustics onto the inner flaps, and matched midday shadow hardness.",
@@ -782,7 +780,6 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
         displays: [
           {
             title: "Abandoned Hallway Wendigo",
-            category: "Dark Composite",
             aspect: "portrait",
             craftNote:
               "Isolated the silhouette in GIMP, recessed it behind layered depth fog, and pushed bruised olive-green shadows with a cold backlight along the concrete doorframe.",
@@ -799,7 +796,6 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
         displays: [
           {
             title: "Omni Parking Garage",
-            category: "Scene Composite",
             aspect: "landscape",
             craftNote:
               "Cleaned concrete stanchions, added damp floor reflections with vertical motion blur, and balanced sodium-vapor ceiling lamps against cool deck shadows.",
@@ -816,7 +812,6 @@ const DEFAULT_CMS_FLOORS: CmsGalleryFloor[] = [
         displays: [
           {
             title: "Yellow Mustang Ad",
-            category: "Ad Composite",
             aspect: "landscape",
             craftNote:
               "Retouched stray curb reflections off the body panels, added radial wheel spin and directional asphalt blur, and grounded the chassis with dual-layer contact shadows.",
