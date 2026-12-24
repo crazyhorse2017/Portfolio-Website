@@ -363,16 +363,31 @@
   .glass-nav-hitlink {
     position: relative;
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     height: 38px;
     padding: 0 1rem;
     border-radius: 999px;
     font-family: var(--font-body);
     font-size: 0.89rem;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -0.01em;
     white-space: nowrap;
+  }
+
+  /* Reserve exact bold (700) width on every item across all 4 layers so active/refracted bold weight never shifts alignment */
+  .glass-nav-label::after,
+  .glass-nav-hitlink::after {
+    content: attr(data-label);
+    font-weight: 700;
+    height: 0;
+    line-height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
   }
 
   .glass-nav-label {
@@ -382,7 +397,7 @@
 
   .glass-nav-label.is-active {
     color: var(--ink-primary);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   /* Layer 1: Outside-lens crisp text slices */
@@ -454,6 +469,8 @@
   }
 
   .glass-nav-items-refracted {
+    flex-shrink: 0;
+    width: max-content;
     transform: translate3d(var(--pill-neg-x), 0, 0)
       scale(var(--pill-text-scale-x), var(--pill-text-scale-y));
     transform-origin: calc(-1 * var(--pill-neg-x) + var(--pill-w) / 2) 50%;
@@ -462,7 +479,7 @@
 
   .glass-nav-items-refracted .glass-nav-label {
     color: var(--ink-primary);
-    font-weight: 600;
+    font-weight: 700;
     text-shadow:
       var(--pill-chroma) 0 0 rgba(235, 68, 48, 0.34),
       calc(-1 * var(--pill-chroma)) 0 0 rgba(24, 145, 250, 0.36);

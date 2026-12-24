@@ -445,10 +445,15 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
       }
     });
     ro.observe(rail);
-    document.fonts?.ready.then(() => {
+    const onFontsReady = () => {
       if (!autoDragRef.current && !isDraggingRef.current) measureLinks(true);
-    });
-    return () => ro.disconnect();
+    };
+    document.fonts?.ready.then(onFontsReady);
+    document.fonts?.addEventListener?.("loadingdone", onFontsReady);
+    return () => {
+      ro.disconnect();
+      document.fonts?.removeEventListener?.("loadingdone", onFontsReady);
+    };
   }, [measureLinks]);
 
   const findLinkAtX = (pointerX: number): number => {
@@ -608,6 +613,7 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
     links.map((item, idx) => (
       <span
         key={`${prefix}-${item.label}`}
+        data-label={item.label}
         className={`glass-nav-label${idx === effectiveActiveIdx ? " is-active" : ""}`}
       >
         {item.label}
@@ -691,6 +697,7 @@ export default function LiquidGlassNav({ links }: { links: NavLinkItem[] }) {
                 rel={isExternal ? "noreferrer" : undefined}
                 aria-current={idx === activeIndex ? "page" : undefined}
                 draggable={false}
+                data-label={item.label}
                 className="glass-nav-hitlink"
                 onClick={(event) => handleLinkClick(event, idx)}
               >
