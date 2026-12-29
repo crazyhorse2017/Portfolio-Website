@@ -1155,6 +1155,34 @@
     transform: scale(1.018);
   }
 
+  .project-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.9rem;
+  }
+
+  .project-status-note {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .project-status-note.is-complete {
+    color: #15803d;
+  }
+
+  .project-status-note.is-in-progress {
+    color: var(--accent);
+  }
+
+  .project-status-note.is-not-started {
+    color: #b91c1c;
+  }
+
   .project-feature-copy h2 {
     font-size: clamp(1.8rem, 3vw, 2.45rem);
     font-weight: 900;

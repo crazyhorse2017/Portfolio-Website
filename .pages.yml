@@ -2129,7 +2129,13 @@ content:
         type: string
       - name: status
         label: Status
-        type: string
+        type: select
+        default: In Progress
+        options:
+          values:
+            - Complete
+            - In Progress
+            - Not Started
       - name: liveUrl
         label: Live website URL
         type: string

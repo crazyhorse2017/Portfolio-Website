@@ -82,7 +82,18 @@ export default function ProjectDetail() {
             {project.status && (
               <div>
                 <dt>Status</dt>
-                <dd>{project.status}</dd>
+                <dd
+                  className={
+                    project.status.trim().toLowerCase() === "complete" ||
+                    project.status.trim().toLowerCase() === "live"
+                      ? "project-status-note is-complete"
+                      : project.status.trim().toLowerCase() === "not started"
+                        ? "project-status-note is-not-started"
+                        : "project-status-note is-in-progress"
+                  }
+                >
+                  {project.status}
+                </dd>
               </div>
             )}
             {project.category?.length ? (

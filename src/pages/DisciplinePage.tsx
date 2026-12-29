@@ -6,6 +6,13 @@ import SectionRenderer from "../components/SectionRenderer";
 import { projects } from "../content";
 import type { DisciplinePageData, MdxComponent } from "../types/content";
 
+function statusClassName(status: string | undefined): string {
+  const normalized = (status ?? "").trim().toLowerCase();
+  if (normalized === "complete" || normalized === "live") return "project-status-note is-complete";
+  if (normalized === "not started") return "project-status-note is-not-started";
+  return "project-status-note is-in-progress";
+}
+
 export default function DisciplinePage({
   data,
   Body,
@@ -38,9 +45,19 @@ export default function DisciplinePage({
                 <img src={project.thumbnail.src} alt={project.thumbnail.alt} />
               </Link>
               <div className="project-feature-copy">
-                <h2>
-                  <Link to={`/projects/${project.slug}`}>{project.title}</Link>
-                </h2>
+                <div className="project-title-group">
+                  <h2>
+                    <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+                  </h2>
+                  {project.status?.trim() && (
+                    <span
+                      className={statusClassName(project.status)}
+                      data-status={project.status.trim().toLowerCase()}
+                    >
+                      {project.status}
+                    </span>
+                  )}
+                </div>
                 <p>{project.shortDescription}</p>
                 <div className="project-links">
                   <Link className="btn-modern" to={`/projects/${project.slug}`}>
