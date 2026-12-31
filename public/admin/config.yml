@@ -93,6 +93,11 @@ collections:
               - name: caption
                 label: Caption
                 required: false
+          - name: thumbnailCrop
+            label: Crop & Frame Main Image
+            widget: image-crop
+            sourceField: thumbnail.src
+            required: false
           - name: category
             label: Categories
             widget: list
@@ -144,6 +149,41 @@ collections:
             label: Case study body (MDX)
             widget: richtext
             required: false
+      - name: layout
+        label: Page Order
+        fields:
+          - name: layoutOrder
+            label: Project Page Section Order (Drag to Reorder)
+            widget: block-order
+            required: false
+            blocks:
+              - id: back
+                label: Back Link
+                description: Return link to Web Dev
+              - id: header
+                label: Title, Summary, Specs & Awards
+                description: Project heading, role/status metadata, and award badges
+              - id: lead-image
+                label: Main / Featured Image
+                description: Cropped / framed lead image (drag below Problem/Body to move it!)
+              - id: narrative
+                label: Problem & What I Built
+                description: Two-column problem and execution summary
+              - id: gallery
+                label: Screenshots Gallery
+                description: Grid of additional project screenshots
+              - id: highlights
+                label: Focus Sections
+                description: Highlight bands
+              - id: sections
+                label: Page Builder Blocks
+                description: Custom layout sections
+              - id: body
+                label: Case Study Body (MDX)
+                description: Full Markdown / MDX write-up
+              - id: next
+                label: Next Project Link
+                description: Footer navigation to the next project
       - name: links-and-badges
         label: Links & badges
         fields:
@@ -696,6 +736,15 @@ collections:
             label: Lead description
             widget: text
             required: false
+          - name: featuredImage
+            label: Featured image (optional)
+            widget: image
+            required: false
+          - name: featuredImageCrop
+            label: Crop & Frame Featured Image
+            widget: image-crop
+            sourceField: featuredImage
+            required: false
           - name: showHeader
             label: Show page header (uncheck to hide title & intro)
             widget: boolean
@@ -706,6 +755,29 @@ collections:
             widget: boolean
             required: false
             default: true
+      - name: layout
+        label: Page Order
+        fields:
+          - name: layoutOrder
+            label: Page Section Order (Drag to Reorder)
+            widget: block-order
+            required: false
+            blocks:
+              - id: header
+                label: Page Header
+                description: Page title and lead description
+              - id: featured-image
+                label: Featured Image
+                description: Cropped / framed hero image (drag below Body or Sections!)
+              - id: highlights
+                label: Focus Sections
+                description: Highlight bands
+              - id: sections
+                label: Page Builder Blocks
+                description: Custom page builder sections
+              - id: body
+                label: Page Body (MDX)
+                description: Rich text / MDX content
       - name: sections
         label: Sections
         fields:

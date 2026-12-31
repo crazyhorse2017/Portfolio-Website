@@ -1,6 +1,7 @@
 import { ArrowLeft, Maximize2 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { Fragment, useCallback, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
+import { CroppedImage, resolveBlockOrder } from "../components/CroppedImage";
 import FocusBands from "../components/FocusBands";
 import MdxBody from "../components/MdxBody";
 import SEO from "../components/SEO";
@@ -9,6 +10,18 @@ import Modal from "../components/ui/Modal";
 import { projects, settings } from "../content";
 import type { ProjectImage } from "../types/content";
 import NotFound from "./NotFound";
+
+const DEFAULT_PROJECT_ORDER = [
+  "back",
+  "header",
+  "lead-image",
+  "narrative",
+  "gallery",
+  "highlights",
+  "sections",
+  "body",
+  "next",
+];
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -53,21 +66,19 @@ export default function ProjectDetail() {
     creator: { "@type": "Person", name: settings.siteName },
   };
 
-  return (
-    <>
-      <SEO
-        title={`${project.title} — ${settings.siteName}`}
-        description={project.description || project.shortDescription}
-        path={`/projects/${project.slug}`}
-        image={project.thumbnail.src}
-        structuredData={structuredData}
-      />
+  const order = resolveBlockOrder(project.layoutOrder, DEFAULT_PROJECT_ORDER);
+  const leadCaption = project.thumbnailCrop?.caption?.trim() || project.thumbnail.caption;
 
-      <article className="detail-article shell">
+  const blocks: Record<string, ReactNode> = {
+    back: (
+      <div className="shell">
         <Link className="back-link" to="/web-dev">
           <ArrowLeft size={15} aria-hidden="true" /> Web Dev
         </Link>
-
+      </div>
+    ),
+    header: (
+      <div className="shell">
         <header className="detail-header">
           <h1>{project.title}</h1>
           <p className="detail-deck">{project.description || project.shortDescription}</p>
@@ -146,23 +157,33 @@ export default function ProjectDetail() {
             </div>
           ) : null}
         </header>
-
+      </div>
+    ),
+    "lead-image": project.thumbnail?.src ? (
+      <div className="shell">
         <figure className="detail-lead-figure">
           <button
             type="button"
             className="figure-trigger"
-            aria-label={`Open full-screen image: ${project.thumbnail.alt}`}
+            aria-label={`Open full-screen image: ${project.thumbnailCrop?.alt || project.thumbnail.alt}`}
             onClick={() => setLightboxIndex(0)}
           >
-            <img src={project.thumbnail.src} alt={project.thumbnail.alt} />
+            <CroppedImage
+              src={project.thumbnail.src}
+              crop={project.thumbnailCrop}
+              defaultAlt={project.thumbnail.alt}
+            />
             <span className="zoom-hint" aria-hidden="true">
               <Maximize2 size={14} /> Zoom
             </span>
           </button>
-          {project.thumbnail.caption && <figcaption>{project.thumbnail.caption}</figcaption>}
+          {leadCaption && <figcaption>{leadCaption}</figcaption>}
         </figure>
-
-        {(project.problem || project.execution) && (
+      </div>
+    ) : null,
+    narrative:
+      project.problem || project.execution ? (
+        <div className="shell">
           <section className="detail-narrative" aria-label="Problem and execution">
             {project.problem && (
               <div className="narrative-col">
@@ -177,9 +198,11 @@ export default function ProjectDetail() {
               </div>
             )}
           </section>
-        )}
-
-        {allImages.length > 1 && (
+        </div>
+      ) : null,
+    gallery:
+      allImages.length > 1 ? (
+        <div className="shell">
           <section className="detail-gallery-section" aria-label={`${project.title} screens`}>
             <h2 className="gallery-heading">Screenshots</h2>
             <div className="detail-gallery-grid">
@@ -201,22 +224,41 @@ export default function ProjectDetail() {
               ))}
             </div>
           </section>
-        )}
-
-        {nextProject && (
-          <nav className="detail-next-bar" aria-label="Next project">
-            <Link className="detail-next-link" to={`/projects/${nextProject.slug}`}>
-              <span>{nextProject.title}</span>
-            </Link>
-          </nav>
-        )}
-      </article>
-
-      <FocusBands items={project.highlights} ariaLabel="Focus sections" />
-      <SectionRenderer sections={project.sections} />
+        </div>
+      ) : null,
+    highlights: <FocusBands items={project.highlights} ariaLabel="Focus sections" />,
+    sections: <SectionRenderer sections={project.sections} />,
+    body: (
       <div className="shell detail-mdx-wrap">
         <MdxBody Component={project.Body} />
       </div>
+    ),
+    next: nextProject ? (
+      <div className="shell">
+        <nav className="detail-next-bar" aria-label="Next project">
+          <Link className="detail-next-link" to={`/projects/${nextProject.slug}`}>
+            <span>{nextProject.title}</span>
+          </Link>
+        </nav>
+      </div>
+    ) : null,
+  };
+
+  return (
+    <>
+      <SEO
+        title={`${project.title} — ${settings.siteName}`}
+        description={project.description || project.shortDescription}
+        path={`/projects/${project.slug}`}
+        image={project.thumbnail.src}
+        structuredData={structuredData}
+      />
+
+      <article className="detail-article">
+        {order.map((id) => (
+          <Fragment key={id}>{blocks[id]}</Fragment>
+        ))}
+      </article>
 
       {activeImage && lightboxIndex !== null && (
         <Modal
