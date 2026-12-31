@@ -1,0 +1,3067 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: crazyhorse2017/Portfolio-Website
+  branch: main
+
+media_folder: /public/images
+
+public_folder: /images
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  unset_optional_fields: true
+
+collections:
+  - name: projects
+    label: Projects
+    folder: /content/projects
+    create: true
+    extension: mdx
+    format: yaml-frontmatter
+    slug: "{{slug}}"
+    table_columns:
+      - title
+      - published
+      - featured
+      - order
+    sortable_fields:
+      fields:
+        - order
+        - title
+    fields:
+      - name: title
+        label: Project title
+      - name: slug
+        label: URL slug
+        required: false
+      - name: published
+        label: Published
+        widget: boolean
+        required: false
+        default: true
+      - name: featured
+        label: Featured
+        widget: boolean
+        required: false
+        default: false
+      - name: order
+        label: Sort order
+        widget: number
+        required: false
+        default: 10
+      - name: tagline
+        label: Tagline
+        required: false
+      - name: shortDescription
+        label: Short description (1–2 sentences)
+        widget: text
+      - name: description
+        label: Detail page summary
+        widget: text
+        required: false
+      - name: problem
+        label: Problem
+        widget: text
+        required: false
+      - name: execution
+        label: Execution
+        widget: text
+        required: false
+      - name: category
+        label: Categories
+        widget: list
+        required: false
+        default: []
+      - name: role
+        label: Role
+        required: false
+      - name: status
+        label: Status
+        widget: select
+        options:
+          - Complete
+          - In Progress
+          - Not Started
+        required: false
+        default: In Progress
+      - name: liveUrl
+        label: Live website URL
+        required: false
+      - name: liveLabel
+        label: Live link label
+        required: false
+      - name: repositoryUrl
+        label: Source repository URL
+        required: false
+      - name: thumbnail
+        label: Main image
+        widget: object
+        fields:
+          - name: src
+            label: Image
+            widget: image
+          - name: alt
+            label: Alt text
+          - name: caption
+            label: Caption
+            required: false
+      - name: badges
+        label: Awards / badges
+        widget: list
+        fields:
+          - name: src
+            label: Badge image
+            widget: image
+          - name: alt
+            label: Alt text
+          - name: href
+            label: Link URL
+        required: false
+      - name: gallery
+        label: Gallery screenshots
+        widget: list
+        fields:
+          - name: src
+            label: Image
+            widget: image
+          - name: alt
+            label: Alt text
+          - name: caption
+            label: Caption
+            required: false
+        required: false
+        default: []
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+        default: []
+      - name: body
+        label: Case study body (MDX)
+        widget: richtext
+        required: false
+  - name: custom-pages
+    label: Custom pages
+    folder: /content/custom-pages
+    create: true
+    extension: mdx
+    format: yaml-frontmatter
+    slug: "{{slug}}"
+    table_columns:
+      - title
+      - slug
+      - published
+    fields:
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        widget: boolean
+        required: false
+        default: true
+      - name: title
+        label: Page title
+      - name: slug
+        label: URL slug
+        required: false
+      - name: published
+        label: Published
+        widget: boolean
+        required: false
+        default: true
+      - name: showInNav
+        label: Show automatically in top navigation
+        widget: boolean
+        required: false
+        default: false
+      - name: navLabel
+        label: Navigation label (optional, defaults to page title)
+        required: false
+      - name: description
+        label: Lead description
+        widget: text
+        required: false
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+      - name: body
+        label: Page body (MDX)
+        widget: richtext
+        required: false
+
+singletons:
+  - name: home-page
+    label: Home page
+    file: /content/pages/home.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: hero
+        label: Hero section
+        widget: object
+        fields:
+          - name: headlineLines
+            label: Headline lines
+            widget: list
+            required: false
+            default: []
+          - name: intro
+            label: Introduction
+            widget: text
+            required: false
+          - name: primaryCtaLabel
+            label: Primary CTA label
+            required: false
+          - name: primaryCtaUrl
+            label: Primary CTA URL or
+            required: false
+          - name: secondaryCtaLabel
+            label: Secondary CTA label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary CTA URL
+            required: false
+      - name: disciplines
+        label: Homepage discipline sections
+        widget: list
+        fields:
+          - name: id
+            label: Anchor ID
+          - name: title
+            label: Section heading
+          - name: summary
+            label: Short description
+            widget: text
+          - name: ctaLabel
+            label: Button label
+            required: false
+          - name: ctaUrl
+            label: Page URL
+            required: false
+          - name: image
+            label: Preview image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Preview image alt text
+            required: false
+          - name: kind
+            label: Visual edit style
+            widget: select
+            options:
+              - web-dev
+              - ux-ui
+              - photo-editing
+            required: false
+        required: false
+        default: []
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+      - name: body
+        label: Optional extra homepage content (MDX)
+        widget: richtext
+        required: false
+  - name: web-dev-page
+    label: Web Dev page
+    file: /content/pages/web-dev.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        widget: boolean
+        required: false
+        default: true
+      - name: heading
+        label: Page heading
+        required: false
+      - name: intro
+        label: Introduction
+        widget: text
+        required: false
+      - name: showFeaturedProjects
+        label: Show published projects on this page
+        widget: boolean
+        required: false
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+        default: []
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+        default: []
+      - name: body
+        label: Page body (MDX)
+        widget: richtext
+        required: false
+  - name: ux-ui-page
+    label: UX/UI page
+    file: /content/pages/ux-ui.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        widget: boolean
+        required: false
+        default: true
+      - name: heading
+        label: Page heading
+        required: false
+      - name: intro
+        label: Introduction
+        widget: text
+        required: false
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+        default: []
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+            default: []
+        required: false
+        default: []
+      - name: body
+        label: Page body (MDX)
+        widget: richtext
+        required: false
+  - name: photo-editing-page
+    label: Photo Editing page
+    file: /content/pages/photo-editing.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        widget: boolean
+        required: false
+        default: true
+      - name: heading
+        label: Page heading (Cooper Black)
+        required: false
+        default: Photo Gallery
+      - name: adobeFontsKitId
+        label: Adobe Fonts Web Project ID (optional, for Cooper Black via use.typekit.net)
+        required: false
+      - name: floors
+        label: Gallery floors (add or reorder floors — blueprint auto-updates)
+        widget: list
+        fields:
+          - name: name
+            label: Floor title
+          - name: subtitle
+            label: Floor subtitle
+            required: false
+          - name: accent
+            label: Floor accent color
+            widget: select
+            options:
+              - sky
+              - teal
+              - ember
+              - amber
+              - violet
+              - rose
+              - olive
+              - slate
+            required: false
+            default: sky
+          - name: rooms
+            label: Rooms on this floor (1–9 rooms — blueprint layout auto-adapts)
+            widget: list
+            fields:
+              - name: title
+                label: Room title
+              - name: subtitle
+                label: Room subtitle
+                required: false
+              - name: mood
+                label: Room lighting palette
+                widget: select
+                options:
+                  - cyan
+                  - olive
+                  - amber
+                  - gold
+                  - teal-violet
+                  - cobalt
+                  - neon
+                  - ember
+                  - crimson
+                  - slate
+                required: false
+                default: cyan
+              - name: displays
+                label: "Displays in this room (up to 2 photos each: Original + Final Edit)"
+                widget: list
+                fields:
+                  - name: title
+                    label: Display title
+                  - name: category
+                    label: Category tag (optional)
+                    required: false
+                  - name: aspect
+                    label: Frame aspect ratio
+                    widget: select
+                    options:
+                      - landscape
+                      - portrait
+                      - square
+                    required: false
+                    default: landscape
+                  - name: finalImage
+                    label: Final edit photo (main display)
+                    widget: image
+                    required: false
+                  - name: finalLabel
+                    label: "Final edit badge label (default: Final Edit)"
+                    required: false
+                  - name: originalImage
+                    label: Original photo (optional — enables Before / After slider)
+                    widget: image
+                    required: false
+                  - name: originalLabel
+                    label: "Original badge label (default: Original)"
+                    required: false
+                  - name: alt
+                    label: Image alt text
+                    required: false
+                  - name: craftNote
+                    label: Editing / craft note
+                    widget: text
+                    required: false
+                  - name: creditAuthor
+                    label: Source / photographer name (optional)
+                    required: false
+                  - name: creditSource
+                    label: Source platform (e.g. Unsplash, optional)
+                    required: false
+                  - name: creditUrl
+                    label: Source attribution URL (optional)
+                    required: false
+                required: false
+                default: []
+            required: false
+            default: []
+        required: false
+        default: []
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+      - name: body
+        label: Page body (MDX)
+        widget: richtext
+        required: false
+  - name: practice-page
+    label: Practice page
+    file: /content/pages/practice.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        widget: boolean
+        required: false
+        default: true
+      - name: heading
+        label: Page heading
+        required: false
+      - name: intro
+        label: Introduction
+        widget: text
+        required: false
+      - name: services
+        label: Core capabilities
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: detail
+            label: Short description
+            widget: text
+            required: false
+        required: false
+        default: []
+      - name: principlesHeading
+        label: Approach heading
+        required: false
+      - name: principles
+        label: Working principles
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: detail
+            label: Description
+            widget: text
+            required: false
+        required: false
+        default: []
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+        default: []
+      - name: body
+        label: Additional notes (MDX)
+        widget: richtext
+        required: false
+  - name: contact-page
+    label: Contact page
+    file: /content/pages/contact.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: seoDescription
+        label: SEO description
+        widget: text
+        required: false
+      - name: showHeader
+        label: Show page header (uncheck to hide title & intro)
+        widget: boolean
+        required: false
+        default: true
+      - name: heading
+        label: Page heading
+        required: false
+      - name: intro
+        label: Introduction
+        widget: text
+        required: false
+      - name: email
+        label: "Email address (used for mailto: envelope icon)"
+        required: false
+      - name: socials
+        label: Platform icon links (8 official SVG logos)
+        widget: list
+        fields:
+          - name: platform
+            label: Platform logo
+            widget: select
+            options:
+              - github
+              - linkedin
+              - x
+              - instagram
+              - reddit
+              - facebook
+              - whatsapp
+              - email
+            required: false
+          - name: label
+            label: Accessible label
+          - name: url
+            label: "Profile URL or mailto: link"
+        required: false
+        default: []
+      - name: formMode
+        label: Contact form mode
+        widget: select
+        options:
+          - custom
+          - tally-embed
+          - tally-link
+        required: false
+      - name: customForm
+        label: Custom contact form settings
+        widget: object
+        fields:
+          - name: nameLabel
+            label: Name field label
+            required: false
+          - name: emailLabel
+            label: Email field label
+            required: false
+          - name: subjectLabel
+            label: Subject field label
+            required: false
+          - name: messageLabel
+            label: Message field label
+            required: false
+          - name: submitLabel
+            label: Submit button label
+            required: false
+          - name: requiredNote
+            label: Required fields helper text
+            required: false
+          - name: endpointUrl
+            label: Form POST endpoint URL (optional — leave blank for copy-draft mode)
+            required: false
+          - name: successTitle
+            label: Sent confirmation heading
+            required: false
+          - name: successMessage
+            label: Sent confirmation text
+            required: false
+          - name: unconnectedTitle
+            label: Draft modal heading
+            required: false
+          - name: unconnectedMessage
+            label: Draft modal text
+            widget: text
+            required: false
+      - name: tally
+        label: Tally form settings
+        widget: object
+        fields:
+          - name: url
+            label: Tally form URL (e.g. https://tally.so/r/wxyz12)
+            required: false
+          - name: embedHeight
+            label: Embed height in pixels
+            widget: number
+            required: false
+          - name: transparentBackground
+            label: Transparent iframe background
+            widget: boolean
+            required: false
+          - name: linkHeading
+            label: Card heading (tally-link mode)
+            required: false
+          - name: linkDescription
+            label: Card description (tally-link mode)
+            widget: text
+            required: false
+          - name: linkButtonLabel
+            label: Open Tally button label
+            required: false
+      - name: highlights
+        label: Focus sections (2/3 width with padding, alternating left & right edges)
+        widget: list
+        fields:
+          - name: title
+            label: Title
+          - name: subtitle
+            label: Subtitle (optional)
+            required: false
+          - name: detail
+            label: Body text
+            widget: text
+            required: false
+          - name: image
+            label: Optional image
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: ctaLabel
+            label: Optional button label
+            required: false
+          - name: ctaUrl
+            label: Optional button URL
+            required: false
+          - name: inCard
+            label: Wrap in frosted glass surface
+            widget: boolean
+            required: false
+            default: true
+        required: false
+      - name: sections
+        label: Page Builder blocks (add, remove, hide, or reorder any element)
+        widget: list
+        fields:
+          - name: type
+            label: Element / block type
+            widget: select
+            options:
+              - title
+              - subtitle
+              - header
+              - subheader
+              - body-text
+              - rich-text
+              - focus-section
+              - link
+              - button
+              - image
+              - embed
+              - text-block
+              - split-media
+              - feature-grid
+              - image-gallery
+              - before-after
+              - cta-banner
+              - faq-list
+              - callout
+              - divider
+              - spacer
+          - name: enabled
+            label: Visible on page
+            widget: boolean
+            required: false
+            default: true
+          - name: id
+            label: Optional anchor ID (e.g. faq or pricing)
+            required: false
+          - name: layoutWidth
+            label: Width & edge alignment
+            widget: select
+            options:
+              - contained
+              - full
+              - two-thirds-auto
+              - two-thirds-left
+              - two-thirds-right
+            required: false
+            default: contained
+          - name: inCard
+            label: Wrap block in frosted glass card
+            widget: boolean
+            required: false
+            default: false
+          - name: padding
+            label: Vertical padding
+            widget: select
+            options:
+              - compact
+              - normal
+              - spacious
+            required: false
+            default: normal
+          - name: align
+            label: Text alignment
+            widget: select
+            options:
+              - left
+              - center
+              - right
+            required: false
+            default: left
+          - name: headingLevel
+            label: Heading tag (for title / header / subheader)
+            widget: select
+            options:
+              - h1
+              - h2
+              - h3
+              - h4
+            required: false
+          - name: heading
+            label: Title / Header / Subheader text
+            required: false
+          - name: subtitle
+            label: Subtitle text
+            required: false
+          - name: body
+            label: Body copy (plain or multi-paragraph)
+            widget: text
+            required: false
+          - name: markdown
+            label: Rich Markdown / MDX-style content (for rich-text & focus-section)
+            widget: richtext
+            required: false
+          - name: attribution
+            label: Quote attribution (callout)
+            required: false
+          - name: columns
+            label: Columns (feature-grid & image-gallery)
+            widget: select
+            options:
+              - 2
+              - 3
+            required: false
+          - name: imagePosition
+            label: Image side (split-media)
+            widget: select
+            options:
+              - right
+              - left
+            required: false
+          - name: image
+            label: Image (image, split-media, focus-section)
+            widget: image
+            required: false
+          - name: imageAlt
+            label: Image alt text
+            required: false
+          - name: imageMaxWidth
+            label: Optional image max width in px (image)
+            widget: number
+            required: false
+          - name: zoomable
+            label: Allow click-to-zoom lightbox (image)
+            widget: boolean
+            required: false
+            default: false
+          - name: caption
+            label: Image / before-after caption
+            required: false
+          - name: beforeImage
+            label: Before image (before-after)
+            widget: image
+            required: false
+          - name: beforeLabel
+            label: Before label (before-after)
+            required: false
+          - name: afterImage
+            label: After image (before-after)
+            widget: image
+            required: false
+          - name: afterLabel
+            label: After label (before-after)
+            required: false
+          - name: ctaLabel
+            label: Primary button or link label
+            required: false
+          - name: ctaUrl
+            label: Primary button or link URL
+            required: false
+          - name: ctaOpenInNewTab
+            label: Open primary link in new tab
+            widget: boolean
+            required: false
+            default: false
+          - name: secondaryCtaLabel
+            label: Secondary button label
+            required: false
+          - name: secondaryCtaUrl
+            label: Secondary button URL
+            required: false
+          - name: buttons
+            label: Button group list (for button block — add 1 or more)
+            widget: list
+            fields:
+              - name: label
+                label: Button label
+              - name: url
+                label: URL
+              - name: variant
+                label: Style
+                widget: select
+                options:
+                  - primary
+                  - outline
+                  - glass
+                  - link
+                required: false
+                default: primary
+              - name: openInNewTab
+                label: Open in new tab
+                widget: boolean
+                required: false
+                default: false
+            required: false
+          - name: embedUrl
+            label: Embed URL (embed)
+            required: false
+          - name: embedHeight
+            label: Embed height in px (embed)
+            widget: number
+            required: false
+          - name: dividerStyle
+            label: Divider style (divider)
+            widget: select
+            options:
+              - faded
+              - hairline
+            required: false
+            default: faded
+          - name: spacerSize
+            label: Spacer height (spacer)
+            widget: select
+            options:
+              - sm
+              - md
+              - lg
+            required: false
+            default: md
+          - name: items
+            label: Grid items or FAQ rows (feature-grid & faq-list)
+            widget: list
+            fields:
+              - name: title
+                label: Title or question
+              - name: detail
+                label: Description or answer
+                widget: text
+                required: false
+              - name: image
+                label: Optional item image (feature-grid)
+                widget: image
+                required: false
+              - name: imageAlt
+                label: Image alt text
+                required: false
+              - name: linkLabel
+                label: Optional link label
+                required: false
+              - name: linkUrl
+                label: Optional link URL
+                required: false
+            required: false
+          - name: images
+            label: Gallery images (image-gallery)
+            widget: list
+            fields:
+              - name: src
+                label: Image
+                widget: image
+              - name: alt
+                label: Alt text
+                required: false
+              - name: caption
+                label: Caption
+                required: false
+            required: false
+        required: false
+      - name: body
+        label: Optional additional contact content (MDX)
+        widget: richtext
+        required: false
+  - name: not-found-page
+    label: 404 page
+    file: /content/pages/not-found.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: seoTitle
+        label: SEO title
+        required: false
+      - name: heading
+        label: Heading
+        required: false
+      - name: description
+        label: Description
+        widget: text
+        required: false
+      - name: backLabel
+        label: Back button label
+        required: false
+      - name: homeLabel
+        label: Home button label
+        required: false
+  - name: site-settings
+    label: Site settings
+    file: /content/site/settings.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: siteName
+        label: Site name
+      - name: roleTitle
+        label: Role / subtitle
+        required: false
+      - name: location
+        label: Short location
+        required: false
+      - name: fullLocation
+        label: Full location
+        required: false
+      - name: seoDescription
+        label: Default SEO description
+        widget: text
+        required: false
+      - name: logo
+        label: Logo image
+        widget: image
+        required: false
+      - name: favicon
+        label: Favicon image
+        widget: image
+        required: false
+      - name: ogImage
+        label: Default Open Graph share image
+        widget: image
+        required: false
+  - name: site-theme
+    label: Design, Glass & Layout
+    file: /content/site/theme.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: accentColor
+        label: Primary accent color (hex or oklch)
+        required: false
+      - name: secondaryAccent
+        label: Secondary ambient color (hex or oklch)
+        required: false
+      - name: surfaceCanvas
+        label: Page background color
+        required: false
+      - name: surfacePlate
+        label: Secondary surface color
+        required: false
+      - name: inkPrimary
+        label: Primary text color
+        required: false
+      - name: inkSecondary
+        label: Secondary text color
+        required: false
+      - name: inkOnAccent
+        label: Text color on accent
+        required: false
+      - name: borderColor
+        label: Border color
+        required: false
+      - name: displayFont
+        label: Display / heading font
+        widget: select
+        options:
+          - Radio Canada Big
+          - Inter
+          - Space Grotesk
+          - Plus Jakarta Sans
+          - DM Sans
+          - Syne
+          - Fraunces
+          - Cooper Black
+        required: false
+      - name: bodyFont
+        label: Body / UI font
+        widget: select
+        options:
+          - Radio Canada
+          - Inter
+          - DM Sans
+          - Work Sans
+          - Plus Jakarta Sans
+          - Libre Baskerville
+        required: false
+      - name: monoFont
+        label: Monospace font
+        widget: select
+        options:
+          - JetBrains Mono
+          - IBM Plex Mono
+          - DM Mono
+        required: false
+      - name: handFont
+        label: Handwritten font
+        widget: select
+        options:
+          - Patrick Hand
+          - Caveat
+        required: false
+      - name: maxWidth
+        label: Site max width
+        required: false
+      - name: headerHeight
+        label: Header height
+        required: false
+      - name: borderRadius
+        label: Glass corner radius (e.g. 20px)
+        required: false
+      - name: glassBlur
+        label: Glass blur strength (e.g. 18px)
+        required: false
+      - name: respectReducedMotion
+        label: Respect OS reduced-motion setting
+        widget: boolean
+        required: false
+  - name: site-navigation
+    label: Navigation
+    file: /content/site/navigation.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: brandName
+        label: Brand text
+        required: false
+      - name: showLogo
+        label: Show logo image
+        widget: boolean
+        required: false
+      - name: links
+        label: Navigation links
+        widget: list
+        fields:
+          - name: label
+            label: Link label
+          - name: url
+            label: Path or URL
+          - name: style
+            label: Style
+            widget: select
+            options:
+              - link
+              - cta
+            required: false
+          - name: openInNewTab
+            label: Open in new tab
+            widget: boolean
+            required: false
+        required: false
+        default: []
+  - name: site-footer
+    label: Footer
+    file: /content/site/footer.mdx
+    format: yaml-frontmatter
+    fields:
+      - name: copyrightText
+        label: Copyright line (supports {year})
+        required: false
+      - name: metaRight
+        label: Location or short note (optional)
+        required: false
