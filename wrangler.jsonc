@@ -11,6 +11,10 @@
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   },
+  // Cloudflare's preview builds have no build command of their own, so Wrangler runs it.
+  "build": {
+    "command": "npm run build"
+  },
   // Required by `wrangler preview`, which Cloudflare runs for every branch except main.
   "previews": {}
 }
