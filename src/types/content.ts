@@ -7,6 +7,26 @@ export type MdxModule<T> = {
   default: MdxComponent;
 };
 
+export type ImageCropConfig = {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  naturalRatio?: number;
+  aspect?: string;
+  size?: "full" | "large" | "medium" | "compact";
+  align?: "left" | "center" | "right";
+  radius?: "none" | "soft" | "rounded" | "pill";
+  maxHeight?: number;
+  caption?: string;
+  alt?: string;
+};
+
+export type LayoutBlockItem = {
+  id: string;
+  visible?: boolean;
+};
+
 export type ProjectImage = {
   src: string;
   alt: string;
@@ -128,6 +148,8 @@ export type ProjectFrontmatter = {
   liveLabel?: string;
   repositoryUrl?: string;
   thumbnail: ProjectImage;
+  thumbnailCrop?: ImageCropConfig;
+  layoutOrder?: Array<string | LayoutBlockItem>;
   badges?: ProjectBadge[];
   gallery?: ProjectImage[];
   highlights?: DisciplineHighlight[];
@@ -152,6 +174,9 @@ export type CustomPageFrontmatter = {
   seoTitle?: string;
   seoDescription?: string;
   showHeader?: boolean;
+  featuredImage?: string;
+  featuredImageCrop?: ImageCropConfig;
+  layoutOrder?: Array<string | LayoutBlockItem>;
   highlights?: DisciplineHighlight[];
   sections?: PageSection[];
 };
