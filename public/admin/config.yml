@@ -6,6 +6,7 @@ backend:
   branch: main
   auth_type: additions
   base_url: https://cms.ralex.page
+  api_root: https://cms.ralex.page/rbac
 app_title: Alex Rann portfolio editor
 logo:
   src: /images/alex-rann-logo.jpg
