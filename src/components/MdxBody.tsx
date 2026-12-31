@@ -25,10 +25,14 @@ const mdxComponents = {
   },
 };
 
+/** Unsaved page bodies in the editor's live preview: published body -> draft. Empty for visitors. */
+export const draftBodies = new Map<MdxComponent, MdxComponent>();
+
 export default function MdxBody({ Component }: { Component: MdxComponent }) {
+  const Body = draftBodies.get(Component) ?? Component;
   return (
     <div className="mdx-prose">
-      <Component components={mdxComponents} />
+      <Body components={mdxComponents} />
     </div>
   );
 }

@@ -54,7 +54,7 @@ export const ContactBody = contactMod.default as MdxComponent;
 
 export const notFoundPage = notFoundMod.frontmatter as unknown as NotFoundPageData;
 
-const slugify = (value: string | undefined) =>
+export const slugify = (value: string | undefined) =>
   (value ?? "")
     .trim()
     .toLowerCase()
@@ -101,7 +101,7 @@ export const customPages: CustomPage[] = Object.entries(customPageModules)
   .filter((page) => page.published && Boolean(page.slug));
 
 // Merge any custom pages marked `showInNav: true` right before the Contact CTA (if not already listed)
-const baseNavigation = navigationMod.frontmatter as unknown as SiteNavigation;
+export const baseNavigation = navigationMod.frontmatter as unknown as SiteNavigation;
 const existingUrls = new Set(baseNavigation.links.map((item) => item.url));
 const autoNavPages: NavLinkItem[] = customPages
   .filter((page) => page.showInNav && !existingUrls.has(`/${page.slug}`))
@@ -210,9 +210,9 @@ export function applyCmsTheme() {
       document.head.append(link);
     }
     const families = chosenFonts
-      .map((f) => `family=${encodeURIComponent(f)}:wght@400;500;600;700`)
-      .join("&");
-    link.href = `https://fonts.googleapis.com/css2?${families}&display=swap`;
+      .map((f) => `${encodeURIComponent(f)}:400,500,600,700`)
+      .join("|");
+    link.href = `https://fonts.googleapis.com/css?display=swap&family=${families}`; // Skips weights a font lacks.
   }
 
   if (settings.favicon) {
