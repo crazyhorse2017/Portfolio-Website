@@ -67,6 +67,9 @@ export const siteVars: Record<string, string[]> = {
   contentWidth: ['--max-width'],
 }
 
+/** Whether the header stays fixed to the top of the window, over the page. */
+export const fixedHeader = false
+
 /** What a palette also has to change here, for any palette and for light or dark ones. The glass panels are white by default. */
 export const paletteExtras = {
   any: '',
